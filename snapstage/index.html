@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SnapStage Studio — Turn One Screenshot into 6 Launch Assets Offline</title>
+<style>
+  :root {
+    --bg: #0b0d12;
+    --surface: #141822;
+    --surface-2: #1c2231;
+    --border: #2a3347;
+    --text: #f3f6fc;
+    --muted: #9ba7bd;
+    --accent: #6366f1;
+    --gumroad: #16a34a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Pretendard", sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.55; overflow-x: hidden;
+  }
+  .container { max-width: 1020px; margin: 0 auto; padding: 0 20px; }
+  nav {
+    border-bottom: 1px solid var(--border); background: rgba(11, 13, 18, 0.9);
+    position: sticky; top: 0; z-index: 20; backdrop-filter: blur(10px);
+  }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 62px; }
+  .logo { font-weight: 800; font-size: 1.08rem; letter-spacing: -0.02em; }
+  .lang-switch { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+  .lang-switch button {
+    background: var(--surface); color: var(--muted); border: none;
+    padding: 6px 11px; font-size: 0.78rem; font-weight: 700; cursor: pointer;
+  }
+  .lang-switch button.active { background: var(--accent); color: #fff; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 13px 22px; border-radius: 10px; font-weight: 700; font-size: 0.95rem;
+    text-decoration: none; border: 1px solid var(--border); color: var(--text);
+    background: var(--surface-2); cursor: pointer;
+  }
+  .btn.buy { background: var(--gumroad); border-color: #22c55e; color: #fff; }
+  .hero { padding: 62px 0 46px; text-align: center; }
+  .pill {
+    display: inline-flex; padding: 5px 14px; border-radius: 999px;
+    background: rgba(99, 102, 241, 0.15); border: 1px solid rgba(99, 102, 241, 0.4);
+    color: #a5b4fc; font-size: 0.8rem; font-weight: 700; margin-bottom: 18px;
+  }
+  h1 { font-size: clamp(1.9rem, 4.5vw, 3.05rem); line-height: 1.16; letter-spacing: -0.025em; margin-bottom: 16px; }
+  .sub { color: var(--muted); font-size: clamp(0.98rem, 2vw, 1.13rem); max-width: 700px; margin: 0 auto 28px; }
+  .cta-row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 40px; }
+  .mockup-showcase {
+    background: linear-gradient(135deg, #4f46e5, #9333ea, #ec4899);
+    border-radius: 18px; padding: 28px 22px; max-width: 820px; margin: 0 auto;
+    box-shadow: 0 22px 55px rgba(0, 0, 0, 0.5);
+  }
+  .window-card {
+    background: #0f172a; border-radius: 12px; overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.18); text-align: left;
+  }
+  .win-bar { background: #1e293b; padding: 10px 14px; display: flex; align-items: center; gap: 7px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .win-body {
+    padding: 20px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+  }
+  .stat { background: #1e293b; padding: 14px; border-radius: 9px; }
+  .stat small { color: #94a3b8; font-size: 0.75rem; }
+  .stat strong { display: block; font-size: 1.25rem; margin-top: 4px; }
+  .blurred { filter: blur(4px); user-select: none; color: #f87171; }
+  section { padding: 48px 0; border-top: 1px solid var(--border); }
+  h2 { font-size: clamp(1.4rem, 3vw, 1.95rem); margin-bottom: 24px; text-align: center; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 13px; padding: 22px; }
+  .card h3 { font-size: 1.03rem; margin-bottom: 8px; }
+  .card p { font-size: 0.88rem; color: var(--muted); }
+  .pricing-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 18px; max-width: 820px; margin: 0 auto; }
+  .price-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 16px; padding: 26px; display: flex; flex-direction: column; justify-content: space-between; gap: 20px;
+  }
+  .price-card.pro { border: 2px solid #22c55e; background: linear-gradient(180deg, rgba(34, 197, 94, 0.1), var(--surface)); }
+  .price-tag { font-size: 2.1rem; font-weight: 800; margin: 8px 0; }
+  .price-tag small { font-size: 0.9rem; color: var(--muted); font-weight: 500; }
+  ul.checks { list-style: none; display: flex; flex-direction: column; gap: 9px; font-size: 0.9rem; }
+  ul.checks li::before { content: "✓ "; color: #4ade80; font-weight: 800; }
+  footer {
+    border-top: 1px solid var(--border); padding: 26px 0 40px;
+    text-align: center; color: var(--muted); font-size: 0.78rem; line-height: 1.6;
+  }
+  [data-lang="ko"] { display: none; }
+  body.ko [data-lang="en"] { display: none; }
+  body.ko [data-lang="ko"] { display: block; }
+  body.ko span[data-lang="ko"], body.ko a[data-lang="ko"] { display: inline-flex; }
+  @media (max-width: 760px) { .win-body, .grid-3, .pricing-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container nav-inner">
+    <div class="logo">SnapStage Studio</div>
+    <div class="lang-switch">
+      <button type="button" id="btnEn" class="active">EN</button>
+      <button type="button" id="btnKo">KR</button>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="hero">
+    <div class="pill">
+      <span data-lang="en">Paste Screenshot (Ctrl+V) · Redact Secrets · Export 6 Launch Ratios Offline</span>
+      <span data-lang="ko">Ctrl+V 캡처 붙여넣기 · 민감정보 블러 · 6종 런칭 규격 일괄 ZIP</span>
+    </div>
+
+    <h1 data-lang="en">Stop Paying Monthly Subscriptions<br>Just to Make Clean Launch Screenshots</h1>
+    <h1 data-lang="ko">런칭 이미지·썸네일 만들려고<br>매달 구독료 내지 마세요</h1>
+
+    <p class="sub" data-lang="en">
+      Paste one raw screenshot and export crisp macOS/browser mockups for X, Product Hunt, YouTube, Shorts, and Store listings simultaneously — locally in your browser for a single $15 payment.
+    </p>
+    <p class="sub" data-lang="ko">
+      거친 캡처 1장을 붙여넣으면 맥/브라우저 목업, 메쉬 그라데이션, API 키 픽셀 블러, 헤드라인을 입혀 X·Product Hunt·유튜브·쇼츠·스토어 6종 규격 ZIP으로 한 번에 뽑아줍니다.
+    </p>
+
+    <div class="cta-row">
+      <a class="btn" href="./trial.html" data-lang="en">Try Free in Browser (Watermarked) →</a>
+      <a class="btn" href="./trial.html" data-lang="ko">무료 웹 체험판 열기 (워터마크) →</a>
+      <a class="btn buy" href="https://5760422196301.gumroad.com/l/mbgcg" target="_blank" rel="noopener" data-lang="en">Get Lifetime Pro on Gumroad — $15</a>
+      <a class="btn buy" href="https://5760422196301.gumroad.com/l/mbgcg" target="_blank" rel="noopener" data-lang="ko">Gumroad 평생권 구매 — $15</a>
+    </div>
+
+    <div class="mockup-showcase">
+      <div style="font-weight:800;font-size:1.18rem;margin-bottom:14px;">Ship Clean Product Shots in Seconds</div>
+      <div class="window-card">
+        <div class="win-bar">
+          <span class="dot" style="background:#ff5f56"></span>
+          <span class="dot" style="background:#ffbd2e"></span>
+          <span class="dot" style="background:#27c93f"></span>
+        </div>
+        <div class="win-body">
+          <div class="stat"><small>MRR Growth</small><strong>$18,420 (+24%)</strong></div>
+          <div class="stat"><small>Launch Conversion</small><strong>6.8% CTR</strong></div>
+          <div class="stat"><small>API Secret (Auto-Pinned Blur)</small><strong class="blurred">sk_live_98A7F2C1</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <h2 data-lang="en">Designed for Indie Makers, Designers &amp; Tech Creators</h2>
+    <h2 data-lang="ko">인디개발자·디자이너·유튜버를 위한 3가지 핵심 기능</h2>
+    <div class="grid-3">
+      <div class="card">
+        <h3 data-lang="en">1. Ratio-Pinned Secret Redaction</h3>
+        <h3 data-lang="ko">① 비율을 바꿔도 고정되는 민감정보 블러</h3>
+        <p data-lang="en">Drag across API keys, customer emails, or revenue numbers once. Pixel-blur coordinates stay locked onto the exact pixels across 16:9 YouTube and 9:16 Shorts.</p>
+        <p data-lang="ko">API 키나 이메일 위를 한 번만 드래그하면 가로형 유튜브부터 세로형 쇼츠까지 모든 비율에서 정확한 위치가 픽셀 블러 처리됩니다.</p>
+      </div>
+      <div class="card">
+        <h3 data-lang="en">2. Curated Mesh Gradients &amp; Bezels</h3>
+        <h3 data-lang="ko">② 8종 메쉬 그라데이션 &amp; 맥/브라우저 베젤</h3>
+        <p data-lang="en">Wrap raw captures in macOS Dark, macOS Light, Browser URL bar, or Clean Minimal frames with 8 rich mesh gradients, 3D drop shadow, and headline overlays.</p>
+        <p data-lang="ko">macOS 다크/라이트·브라우저 주소창 프레임과 8종 메쉬 그라데이션, 입체 그림자, 런칭 헤드라인 타이포를 즉시 결합합니다.</p>
+      </div>
+      <div class="card">
+        <h3 data-lang="en">3. One-Click 6-Ratio Launch .ZIP</h3>
+        <h3 data-lang="ko">③ 6대 플랫폼 런칭 규격 원클릭 .ZIP</h3>
+        <p data-lang="en">Export X (1200×675), Product Hunt (1270×760), YouTube (1280×720), Shorts (1080×1920), Chrome Store (1280×800), and App Showcase (1600×1000) in one ZIP.</p>
+        <p data-lang="ko">X·Product Hunt·YouTube·Shorts·Chrome Store·App Showcase 6종 해상도 PNG를 클릭 한 번에 하나의 ZIP 파일로 추출합니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <h2 data-lang="en">Simple One-Time Pricing via Gumroad</h2>
+    <h2 data-lang="ko">구독 없는 단 한 번 결제 — Gumroad 즉시 발송</h2>
+    <div class="pricing-grid">
+      <div class="price-card">
+        <div>
+          <strong data-lang="en">Browser Trial</strong>
+          <strong data-lang="ko">무료 웹 체험판</strong>
+          <div class="price-tag">$0</div>
+          <ul class="checks" data-lang="en">
+            <li>Paste (`Ctrl+V`) or upload your own screenshot</li>
+            <li>Test all 8 mesh gradients &amp; window bezels</li>
+            <li>Test drag-to-blur redaction</li>
+            <li>Single-ratio PNG export (includes watermark)</li>
+          </ul>
+          <ul class="checks" data-lang="ko">
+            <li>내 캡처 붙여넣기(`Ctrl+V`) 실시간 체험</li>
+            <li>8종 메쉬 그라데이션 &amp; 프레임 테스트</li>
+            <li>드래그 픽셀 블러 기능 테스트</li>
+            <li>단일 규격 PNG 저장 (체험 워터마크 포함)</li>
+          </ul>
+        </div>
+        <a class="btn" href="./trial.html" data-lang="en">Launch Watermarked Trial</a>
+        <a class="btn" href="./trial.html" data-lang="ko">무료 체험판 실행</a>
+      </div>
+
+      <div class="price-card pro">
+        <div>
+          <strong style="color:#4ade80;" data-lang="en">SnapStage Studio Pro (Lifetime File)</strong>
+          <strong style="color:#4ade80;" data-lang="ko">SnapStage Studio Pro (평생 소장 본품)</strong>
+          <div class="price-tag">$15 <small data-lang="en">Pay once · Own offline forever</small><small data-lang="ko">단 1회 결제 · 오프라인 영구 소장</small></div>
+          <ul class="checks" data-lang="en">
+            <li>Clean watermark-free high-resolution PNG exports</li>
+            <li>1-Click All 6 Launch Ratios `.ZIP` batch generator</li>
+            <li>Standalone offline HTML5 file — runs locally without accounts</li>
+            <li>Commercial use for client work, YouTube, SaaS &amp; store listings</li>
+          </ul>
+          <ul class="checks" data-lang="ko">
+            <li>워터마크 없는 고해상도 클린 PNG 추출</li>
+            <li>6종 런칭·썸네일 규격 원클릭 `.ZIP` 일괄 생성</li>
+            <li>설치·계정·외부 서버 전송 없는 오프라인 단일 HTML 본품</li>
+            <li>SaaS 런칭·유튜브·외주 디자인 상업적 사용 허용</li>
+          </ul>
+        </div>
+        <a class="btn buy" href="https://5760422196301.gumroad.com/l/mbgcg" target="_blank" rel="noopener" data-lang="en">Buy Now on Gumroad — $15</a>
+        <a class="btn buy" href="https://5760422196301.gumroad.com/l/mbgcg" target="_blank" rel="noopener" data-lang="ko">Gumroad에서 즉시 구매 — $15</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="container">
+    <p data-lang="en">
+      SnapStage Studio runs locally in your browser using HTML5 Canvas without uploading screenshots to external servers. Independent product not affiliated with or endorsed by X Corp., Product Hunt, Google LLC (YouTube, Chrome), or Apple Inc. Users are solely responsible for ensuring they hold the rights to screenshots and content they process or publish.
+    </p>
+    <p data-lang="ko">
+      SnapStage Studio는 외부 서버 업로드 없이 사용자 브라우저의 HTML5 Canvas에서 로컬로 작동합니다. 본 제품은 X, Product Hunt, Google(YouTube, Chrome), Apple과 제휴·보증 관계가 없는 독립 도구이며, 편집·게시하는 화면 및 콘텐츠의 권리 책임은 사용자에게 있습니다.
+    </p>
+  </div>
+</footer>
+
+<script>
+  const btnEn = document.getElementById('btnEn');
+  const btnKo = document.getElementById('btnKo');
+  btnEn.onclick = () => { document.body.classList.remove('ko'); btnEn.classList.add('active'); btnKo.classList.remove('active'); };
+  btnKo.onclick = () => { document.body.classList.add('ko'); btnKo.classList.add('active'); btnEn.classList.remove('active'); };
+</script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AEO Self-Audit Web Kit — see how ChatGPT, Gemini & Perplexity talk about your brand</title>
+<meta name="description" content="A local, in-browser toolkit: record AI answers, get a 100-point visibility scorecard, competitor table, llms.txt and JSON-LD, and a printable A4 report. $19 one-time.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Malgun Gothic",sans-serif;color:#14213d;line-height:1.65}
+.w{max-width:880px;margin:0 auto;padding:0 18px}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:14px 0}
+.lang button{border:1px solid #14213d;background:#fff;border-radius:6px;padding:3px 10px;cursor:pointer;font:inherit}.lang button.on{background:#14213d;color:#fff}
+.hero{background:linear-gradient(135deg,#1c2c63,#3b5bdb);color:#fff;padding:56px 0;text-align:center}
+.hero h1{font-size:clamp(26px,5vw,40px);margin:0 0 12px;line-height:1.25}.hero p{margin:0 0 22px;opacity:.93}
+.cta{display:inline-block;background:#ffd43b;color:#14213d;font-weight:800;padding:14px 28px;border-radius:10px;text-decoration:none}
+section{padding:40px 0}.alt{background:#f5f7fb}
+h2{font-size:24px;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:16px}.card h3{margin:0 0 6px;font-size:17px}
+.price{font-size:34px;font-weight:800}
+.widget{background:#fff;border:2px solid #3b5bdb;border-radius:14px;padding:18px}
+.widget label{display:block;padding:5px 0;cursor:pointer}
+#res{margin-top:10px;font-weight:700}
+.small{font-size:12.5px;color:#5b6478}
+details{background:#fff;border:1px solid #e3e7ef;border-radius:10px;padding:10px 14px;margin-bottom:8px}summary{cursor:pointer;font-weight:600}
+footer{padding:24px 0;background:#14213d;color:#c5cbe0;font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="w nav"><strong>AEO Self-Audit Web Kit</strong><div class="lang"><button id="en" class="on">EN</button> <button id="ko">KO</button></div></div>
+<div class="hero"><div class="w">
+<h1 data-en="What do ChatGPT, Gemini & Perplexity say about your brand?" data-ko="ChatGPT·Gemini·Perplexity는 내 브랜드를 어떻게 말할까?"></h1>
+<p data-en="Record the answers, get a 100-point visibility scorecard, a competitor table, ready-to-publish llms.txt + JSON-LD, and a printable A4 report. Runs 100% in your browser." data-ko="AI 답변을 기록하면 100점 가시성 스코어카드, 경쟁사 비교표, 바로 게시할 llms.txt·JSON-LD, 인쇄용 A4 리포트가 나옵니다. 100% 브라우저에서 실행됩니다."></p>
+<a class="cta" href="#buy" data-en="Get the kit — $19" data-ko="키트 받기 — $19"></a>
+</div></div>
+
+<section><div class="w">
+<h2 data-en="Free 5-second AI-readiness check" data-ko="무료 5초 AI 준비도 체크"></h2>
+<div class="widget" id="wg"></div>
+</div></section>
+
+<section class="alt"><div class="w">
+<h2 data-en="What's inside" data-ko="포함 내용"></h2>
+<div class="grid">
+<div class="card"><h3 data-en="Visibility scorecard" data-ko="가시성 스코어카드"></h3><span data-en="100-point score from mention rate, ranking, accuracy, citations and site signals." data-ko="언급률·순서·정확도·인용·사이트 신호로 100점 산출."></span></div>
+<div class="card"><h3 data-en="Competitor table" data-ko="경쟁사 비교표"></h3><span data-en="Up to 3 competitors across all three AIs." data-ko="AI 3종에서 경쟁사 최대 3곳 비교."></span></div>
+<div class="card"><h3>llms.txt + JSON-LD</h3><span data-en="Generated from your brand details; FAQPage schema from your own Q&amp;A." data-ko="브랜드 정보로 생성하고, 입력한 Q&A로 FAQPage 스키마를 만듭니다."></span></div>
+<div class="card"><h3 data-en="A4 PDF report" data-ko="A4 PDF 리포트"></h3><span data-en="Print-ready, with sample size, date and limits stated automatically." data-ko="표본 수·측정일·한계가 자동 표기된 인쇄용 리포트."></span></div>
+</div></div></section>
+
+<section id="buy"><div class="w">
+<h2 data-en="Pricing" data-ko="가격"></h2>
+<div class="grid">
+<div class="card"><h3>Standard</h3><div class="price">$19</div><ul><li data-en="Instant download, one-time payment" data-ko="즉시 다운로드, 1회 결제"></li><li data-en="Use for your own brands" data-ko="내 브랜드용"></li><li data-en="Free updates to this version line" data-ko="이 버전 업데이트 무료"></li></ul><a class="cta" href="https://5760422196301.gumroad.com/l/lomcco" data-en="Buy on Gumroad — $19" data-ko="Gumroad에서 구매 — $19"></a></div>
+<div class="card"><h3>Pro (agency)</h3><div class="price">$29</div><ul><li data-en="Everything in Standard" data-ko="Standard 전체"></li><li data-en="Use for client reports (unlimited brands)" data-ko="고객사 리포트용 사용(브랜드 수 무제한)"></li></ul><a class="cta" href="https://5760422196301.gumroad.com/l/lomcco" data-en="Choose Pro on the same page" data-ko="같은 페이지에서 Pro 선택"></a></div>
+</div>
+<p class="small" data-en="One Gumroad checkout. Taxes and payment methods are handled by Gumroad." data-ko="Gumroad 단일 체크아웃. 세금·결제수단은 Gumroad가 처리합니다."></p>
+</div></section>
+
+<section class="alt"><div class="w">
+<h2>FAQ</h2>
+<details><summary data-en="Will this raise my rankings or sales?" data-ko="순위나 매출이 오르나요?"></summary><span data-en="No guarantee. It measures a sample of AI answers and gives you a to-do list. AI answers vary by time, wording and location." data-ko="보장하지 않습니다. AI 답변 표본을 측정하고 할 일을 정리해 줍니다. 답변은 시점·질문·지역에 따라 다릅니다."></span></details>
+<details><summary data-en="Does it call the AI services for me?" data-ko="AI 서비스를 대신 호출하나요?"></summary><span data-en="No. You ask the AIs yourself and record the results, so there are no API keys and no service-terms issues. Nothing is uploaded." data-ko="아니요. 직접 AI에 질문하고 결과를 기록합니다. API 키가 필요 없고 데이터는 업로드되지 않습니다."></span></details>
+<details><summary data-en="Does llms.txt work?" data-ko="llms.txt가 효과가 있나요?"></summary><span data-en="It is a proposed convention. No AI provider has confirmed it changes answers; it is low-effort and harmless to publish." data-ko="제안 단계의 관례이며 답변에 영향을 준다고 확인한 제공사는 없습니다. 게시 비용이 작고 해가 없습니다."></span></details>
+<details><summary data-en="Refunds?" data-ko="환불은요?"></summary><span data-en="Handled per Gumroad's policy and the refund window set on the product page." data-ko="Gumroad 정책과 상품 페이지에 설정한 환불 기간에 따릅니다."></span></details>
+</div></section>
+
+<footer><div class="w" data-en="ChatGPT, Gemini and Perplexity are trademarks of their respective owners. This product is independent and not affiliated with them. Results are sample-based and guarantee no rankings or revenue. Seller details: [fill before launch]." data-ko="ChatGPT·Gemini·Perplexity는 각 소유자의 상표이며 본 제품은 이들과 무관합니다. 결과는 표본 기반이며 순위·매출을 보장하지 않습니다. 판매자 정보: [출시 전 기입]."></div></footer>
+
+<script>
+const checks=[["My site has an FAQ / question-style pages","FAQ·질문형 페이지가 있다"],["Name, address, phone are identical everywhere","상호·주소·전화가 모든 채널에서 같다"],["My homepage has JSON-LD structured data","홈페이지에 JSON-LD가 있다"],["I have an /llms.txt file","/llms.txt 파일이 있다"],["robots.txt does not block AI crawlers","robots.txt가 AI 크롤러를 막지 않는다"]];
+let L="en";
+const wg=document.getElementById("wg");
+function render(){
+  document.documentElement.lang=L;
+  document.querySelectorAll("[data-en]").forEach(e=>e.textContent=e.dataset[L]);
+  document.getElementById("en").classList.toggle("on",L==="en");document.getElementById("ko").classList.toggle("on",L==="ko");
+  const old=[...wg.querySelectorAll("input")].map(x=>x.checked);wg.textContent="";
+  checks.forEach((c,i)=>{const l=document.createElement("label");const k=document.createElement("input");k.type="checkbox";k.checked=!!old[i];k.onchange=upd;l.append(k," "+(L==="en"?c[0]:c[1]));wg.appendChild(l)});
+  const r=document.createElement("div");r.id="res";wg.appendChild(r);upd();
+}
+function upd(){const n=[...wg.querySelectorAll("input")].filter(x=>x.checked).length;const r=document.getElementById("res");
+  const m={en:["Not ready yet","Getting there","Solid basics"],ko:["준비 전","진행 중","기본기 양호"]}[L];
+  r.textContent=n+"/5 — "+m[n<=1?0:n<=3?1:2]+(L==="en"?". The full kit scores your real AI answers out of 100.":". 전체 키트는 실제 AI 답변을 100점으로 채점합니다.")}
+document.getElementById("en").onclick=()=>{L="en";render()};document.getElementById("ko").onclick=()=>{L="ko";render()};
+render();
+</script>
+</body>
+</html>

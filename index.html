@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MK Offline Tools — 6 Zero-Subscription Browser Utilities</title>
+  <meta name="description" content="100% local HTML5 browser utilities for indie makers, developers, freelancers, and creators. Zero cloud uploads. One-time lifetime license." />
+  <meta property="og:title" content="MK Offline Tools — 6 Zero-Subscription Browser Utilities" />
+  <meta property="og:description" content="Try 6 offline-first maker & freelancer utilities right in your browser. Zero accounts, zero cloud uploads, one-time payment." />
+  <meta property="og:image" content="./covers/1_cover_snapstage.png" />
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #131a26;
+      --surface-2: #1a2435;
+      --border: #26344a;
+      --text: #eef3fb;
+      --muted: #98a7be;
+      --accent: #38bdf8;
+      --emerald: #34d399;
+      --pink: #ff90e8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at top center, #142034 0%, var(--bg) 52%);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 36px 20px 72px; }
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+      padding-bottom: 24px; border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .brand { font-weight: 800; font-size: 1.15rem; letter-spacing: -0.02em; display: flex; align-items: center; gap: 10px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 12px var(--emerald); }
+    .pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pill {
+      font-size: 0.78rem; color: var(--muted); border: 1px solid var(--border);
+      background: rgba(255,255,255,0.03); padding: 4px 10px; border-radius: 999px;
+    }
+    .hero { text-align: center; padding: 48px 0 38px; max-width: 780px; margin: 0 auto; }
+    .hero h1 { font-size: clamp(2rem, 4.4vw, 3.1rem); line-height: 1.12; margin: 0 0 16px; letter-spacing: -0.03em; }
+    .hero h1 span { background: linear-gradient(90deg, var(--accent), var(--emerald)); -webkit-background-clip: text; color: transparent; }
+    .hero p { color: var(--muted); font-size: 1.05rem; margin: 0; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 22px;
+      margin-top: 24px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+    .card:hover { transform: translateY(-3px); border-color: #3d5678; }
+    .thumb { aspect-ratio: 16 / 9; width: 100%; object-fit: cover; display: block; background: #0f172a; border-bottom: 1px solid var(--border); }
+    .body { padding: 18px 20px 20px; display: flex; flex-direction: column; flex: 1; }
+    .meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 8px; }
+    .tag { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); }
+    .price { font-size: 0.85rem; font-weight: 800; color: var(--emerald); background: rgba(52,211,153,0.12); padding: 3px 9px; border-radius: 8px; }
+    .card h2 { margin: 0 0 8px; font-size: 1.2rem; letter-spacing: -0.02em; }
+    .card p { margin: 0 0 16px; color: var(--muted); font-size: 0.92rem; flex: 1; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      flex: 1; text-align: center; text-decoration: none; font-weight: 700; font-size: 0.88rem;
+      padding: 10px 12px; border-radius: 10px; transition: opacity 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { opacity: 0.9; }
+    .btn-demo { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+    .btn-buy { background: var(--pink); color: #111; border: 1px solid var(--pink); }
+    .sublinks { margin-top: 10px; font-size: 0.8rem; display: flex; gap: 12px; }
+    .sublinks a { color: var(--muted); text-decoration: underline; }
+    footer {
+      margin-top: 56px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.08);
+      color: var(--muted); font-size: 0.82rem; text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand"><span class="dot"></span> MK Offline Tools</div>
+      <div class="pills">
+        <span class="pill">100% Local Browser Processing</span>
+        <span class="pill">Zero Monthly Subscriptions</span>
+        <span class="pill">Instant Gumroad Download</span>
+      </div>
+    </header>
+
+    <section class="hero">
+      <h1>6 Offline HTML5 Tools.<br /><span>Buy Once. Run Locally Forever.</span></h1>
+      <p>No accounts, no cloud uploads of sensitive screenshots, contracts, or client CSVs. Try the interactive free demos below and download the full offline packages on Gumroad.</p>
+    </section>
+
+    <main class="grid">
+      <article class="card">
+        <img class="thumb" src="./covers/1_cover_snapstage.png" alt="SnapStage Studio" />
+        <div class="body">
+          <div class="meta"><span class="tag">Indie Makers · Design</span><span class="price">$15 One-Time</span></div>
+          <h2>SnapStage Studio</h2>
+          <p>Paste any screenshot (Ctrl+V), wrap in macOS/browser bezels, drag ratio-locked pixel blur over API keys, and batch-export 6 launch ratios (X, Product Hunt, YouTube, Shorts, Stores) in one ZIP.</p>
+          <div class="actions">
+            <a class="btn btn-demo" href="./snapstage/trial.html">Try Free Demo</a>
+            <a class="btn btn-buy" href="https://5760422196301.gumroad.com/l/mbgcg" target="_blank" rel="noopener">Get Full ($15)</a>
+          </div>
+          <div class="sublinks"><a href="./snapstage/index.html">Product Overview →</a></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <img class="thumb" src="./covers/2_cover_csvpreflight.png" alt="CSV Preflight" />
+        <div class="body">
+          <div class="meta"><span class="tag">Developers · Ops</span><span class="price">$15 One-Time</span></div>
+          <h2>CSV Preflight</h2>
+          <p>Validate, map, and clean client CSVs offline before Stripe, Notion, or CRM imports fail. Detects UTF-8 BOMs, duplicate IDs, malformed dates/emails, and exports clean.csv + error_report.csv.</p>
+          <div class="actions">
+            <a class="btn btn-demo" href="./csv-preflight/index.html">Try 20-Row Demo</a>
+            <a class="btn btn-buy" href="https://5760422196301.gumroad.com/l/cppmaq" target="_blank" rel="noopener">Get Full ($15)</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <img class="thumb" src="./covers/3_cover_stickerkit.png" alt="StickerKit Studio" />
+        <div class="body">
+          <div class="meta"><span class="tag">Creators · Emotes</span><span class="price">$15 One-Time</span></div>
+          <h2>StickerKit Studio</h2>
+          <p>Flood-fill background removal (keeps interior white eyes intact), white-halo defringe (0–3px), dark-mode preview, and 1-click numbered ZIP export for Discord, Twitch, iMessage, Etsy &amp; LINE.</p>
+          <div class="actions">
+            <a class="btn btn-demo" href="./stickerkit/trial.html">Try 3-Image Demo</a>
+            <a class="btn btn-buy" href="https://5760422196301.gumroad.com/l/lysrhj" target="_blank" rel="noopener">Get Full ($15)</a>
+          </div>
+          <div class="sublinks"><a href="./stickerkit/index.html">Product Overview →</a></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <img class="thumb" src="./covers/4_cover_clauseguard.png" alt="ClauseGuard Chrome Extension" />
+        <div class="body">
+          <div class="meta"><span class="tag">Freelancers · SaaS</span><span class="price">$19 One-Time</span></div>
+          <h2>ClauseGuard (Chrome Extension)</h2>
+          <p>Scan English &amp; Korean contracts offline for risky clauses (auto-renewal, unlimited liability, broad IP assignment, Net-60+) with optional BYOK Gemini/OpenAI deep scan &amp; redline email draft.</p>
+          <div class="actions">
+            <a class="btn btn-demo" href="./clauseguard/index.html">Try Live Scanner</a>
+            <a class="btn btn-buy" href="https://5760422196301.gumroad.com/l/ygnzdo" target="_blank" rel="noopener">Get Full ($19)</a>
+          </div>
+          <div class="sublinks"><a href="./clauseguard/privacy.md">Privacy Policy</a></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <img class="thumb" src="./covers/5_cover_aeokit.png" alt="AEO Self-Audit Web Kit" />
+        <div class="body">
+          <div class="meta"><span class="tag">Marketing · SEO/AEO</span><span class="price">$19 One-Time</span></div>
+          <h2>AEO Self-Audit Web Kit</h2>
+          <p>Score how ChatGPT, Gemini, and Perplexity mention your brand vs. 3 competitors, generate Organization + FAQPage JSON-LD &amp; llms.txt drafts, and print clean A4 PDF reports offline.</p>
+          <div class="actions">
+            <a class="btn btn-demo" href="./aeo-audit/index.html">Try 5-Sec Check</a>
+            <a class="btn btn-buy" href="https://5760422196301.gumroad.com/l/lomcco" target="_blank" rel="noopener">Get Full ($19)</a>
+          </div>
+          <div class="sublinks"><a href="./aeo-audit/sample_report.html">View Sample Report →</a></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <img class="thumb" src="./covers/6_cover_freelancer.png" alt="Freelancer Rate & Runway Pack" />
+        <div class="body">
+          <div class="meta"><span class="tag">Solopreneurs · Pricing</span><span class="price">$19 One-Time</span></div>
+          <h2>Freelancer Rate &amp; Runway Pack</h2>
+          <p>Offline pricing &amp; cash runway calculator (survival floor, target hourly/day/project rates, 7-row scenario comparison, A4 PDF) bundled with 3 English client Quote, Proposal &amp; Scope templates.</p>
+          <div class="actions">
+            <a class="btn btn-demo" href="./freelancer-runway/index.html">View Calculator Info</a>
+            <a class="btn btn-buy" href="https://5760422196301.gumroad.com/l/xgfdm" target="_blank" rel="noopener">Get Full ($19)</a>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <footer>
+      <p>All tools run 100% locally in your browser unless you explicitly enter your own API key in ClauseGuard BYOK mode. Independent software — not affiliated with Apple, Google, OpenAI, Stripe, Notion, Discord, Twitch, Etsy, LINE, or Kakao. Informational tools only; ClauseGuard and Freelancer Rate Calculator are not legal, tax, or financial advice.</p>
+    </footer>
+  </div>
+</body>
+</html>

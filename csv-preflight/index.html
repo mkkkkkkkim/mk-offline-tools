@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="CSV Preflight — 100% local CSV validator, header mapper, and cleaner for Stripe, Notion, and CRM imports. Catch broken rows before import failure. $15 lifetime.">
+<title>CSV Preflight | 100% Local CSV Validator, Mapper &amp; Cleaner ($15 Lifetime)</title>
+<style>
+*{box-sizing:border-box}
+:root{
+  color-scheme:light;
+  --bg:#f8fafc;
+  --ink:#0f172a;
+  --muted:#475569;
+  --line:#cbd5e1;
+  --brand:#0f766e;
+  --brand-dark:#115e59;
+  --accent:#ccfbf1;
+  --err:#b91c1c;
+  --err-bg:#fef2f2;
+  --ok:#065f46;
+  --ok-bg:#ecfdf5;
+}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{width:min(1120px,calc(100% - 36px));margin:auto}
+.privacy-bar{background:#0f172a;color:#99f6e4;font-size:13px;padding:8px 12px;text-align:center;font-weight:600}
+header{border-bottom:1px solid var(--line);background:#fff}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0}
+nav strong{font-size:20px;letter-spacing:-.03em}
+.lang-switch,.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,.cta{font:inherit;font-size:14.5px;font-weight:700;border:1px solid var(--brand);border-radius:8px;padding:8px 15px;background:transparent;color:var(--ink);text-decoration:none;cursor:pointer;display:inline-block}
+button[aria-pressed=true],.cta{background:var(--brand);color:#fff}
+.cta:hover{background:var(--brand-dark)}
+.cta-outline{background:#fff;color:var(--brand)}
+.cta-outline:hover{background:#f0fdfa;color:var(--brand-dark)}
+.hero{padding:52px 0 36px;display:grid;grid-template-columns:1.08fr minmax(0,.92fr);gap:32px;align-items:center}
+h1,h2,h3,p{margin:0 0 12px}
+h1{font-size:clamp(32px,5vw,56px);line-height:1.08;letter-spacing:-.04em}
+h2{font-size:clamp(24px,3.4vw,34px);letter-spacing:-.03em}
+.badge{display:inline-block;background:var(--accent);color:#115e59;border:1px solid #5eead4;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700;margin-bottom:14px}
+.hero p{color:var(--muted);font-size:17px;max-width:52ch}
+.check-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0 24px;padding:0;list-style:none;font-size:14px;font-weight:600}
+.check-grid li{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 11px}
+.hero-card{background:#0f172a;color:#f8fafc;border-radius:16px;padding:24px;box-shadow:0 16px 36px rgba(15,23,42,.14)}
+.hero-card pre{margin:12px 0 0;background:#1e293b;padding:13px;border-radius:10px;overflow-x:auto;font:12.5px/1.5 ui-monospace,Consolas,monospace;color:#e2e8f0}
+.trial-section{padding:24px 0 40px}
+.trial-box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px}
+.trial-controls{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.preset-group{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.trial-drop{border:2px dashed #94a3b8;border-radius:10px;padding:16px;text-align:center;background:#f8fafc;margin-bottom:14px}
+.trial-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}
+.t-stat{border:1px solid var(--line);border-radius:9px;padding:10px 12px;font-size:13px}
+.t-stat strong{display:block;font-size:20px}
+.t-stat.ok{background:var(--ok-bg);border-color:#a7f3d0;color:var(--ok)}
+.t-stat.err{background:var(--err-bg);border-color:#fca5a5;color:var(--err)}
+.limit-banner{background:#fffbeb;border:1px solid #fcd34d;color:#92400e;padding:10px 13px;border-radius:8px;font-size:13.5px;font-weight:600;margin-bottom:12px}
+.table-scroll{overflow:auto;max-height:340px;border:1px solid var(--line);border-radius:9px}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{position:sticky;top:0;background:#f1f5f9;border-bottom:1px solid var(--line);padding:7px 9px;text-align:left;white-space:nowrap}
+td{border-bottom:1px solid #e2e8f0;padding:6px 9px;vertical-align:top}
+tr.bad{background:#fff5f5}
+td.bad-cell{background:#fee2e2;color:#991b1b;font-weight:700}
+.pricing-section{padding:18px 0 48px}
+.pricing-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.plan{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px;display:flex;flex-direction:column;justify-content:space-between}
+.plan.pro{border:2px solid var(--brand);background:#f0fdfa}
+.price{font-size:34px;font-weight:800;letter-spacing:-.03em;margin:4px 0 12px}
+.price span{font-size:15px;font-weight:600;color:var(--muted)}
+.plan ul{padding-left:19px;margin:0 0 22px}
+.plan li{margin-bottom:8px;font-size:15px}
+footer{border-top:1px solid var(--line);padding:28px 0 42px;font-size:13.5px;color:var(--muted)}
+@media(max-width:760px){.hero,.pricing-grid,.check-grid{grid-template-columns:1fr}.hero{padding:32px 0 24px}}
+</style>
+</head>
+<body>
+<div class="privacy-bar" data-en="🔒 100% Local Processing — Your CSV never leaves your browser. Zero uploads, zero servers, zero tracking." data-ko="🔒 100% 브라우저 로컬 처리 — 고객 CSV 데이터는 외부 서버로 절대 전송되지 않습니다 (무업로드·무서버).">🔒 100% Local Processing — Your CSV never leaves your browser. Zero uploads, zero servers, zero tracking.</div>
+<header>
+  <nav class="wrap">
+    <strong>CSV Preflight</strong>
+    <div class="lang-switch" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">English</button>
+      <button type="button" data-lang="ko" aria-pressed="false">한국어</button>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <span class="badge" data-en="Offline Single-File HTML App · $15 Lifetime" data-ko="오프라인 단일 HTML 앱 · $15 평생 소장권">Offline Single-File HTML App · $15 Lifetime</span>
+      <h1 data-en="Stop failed CSV imports before they hit Stripe, Notion, or your CRM" data-ko="Stripe·Notion·CRM 업로드 실패, 로컬에서 3초 만에 사전 차단">Stop failed CSV imports before they hit Stripe, Notion, or your CRM</h1>
+      <p data-en="Validate messy spreadsheets 100% offline. Map headers to target presets, highlight broken emails/dates/duplicates, strip UTF-8 BOM &amp; whitespace, and export clean.csv + error_report.csv instantly." data-ko="민감한 고객 CSV를 외부 클라우드에 올리지 마세요. 프리셋 헤더 매핑, 필수값·중복 ID·이메일·날짜·BOM/공백 오류를 즉시 잡아내고 clean.csv와 error_report.csv를 바로 내려받습니다.">Validate messy spreadsheets 100% offline. Map headers to target presets, highlight broken emails/dates/duplicates, strip UTF-8 BOM &amp; whitespace, and export clean.csv + error_report.csv instantly.</p>
+      <ul class="check-grid">
+        <li data-en="✓ Stripe / Notion / CRM Header Presets" data-ko="✓ Stripe / Notion / CRM 헤더 프리셋">✓ Stripe / Notion / CRM Header Presets</li>
+        <li data-en="✓ Duplicate ID &amp; Missing Field Catcher" data-ko="✓ 중복 ID 및 필수값 누락 자동 감지">✓ Duplicate ID &amp; Missing Field Catcher</li>
+        <li data-en="✓ Strict Email, ISO Date &amp; Currency Cleaner" data-ko="✓ 이메일·날짜(YYYY-MM-DD)·통화 기호 정제">✓ Strict Email, ISO Date &amp; Currency Cleaner</li>
+        <li data-en="✓ Instant clean.csv + error_report.csv" data-ko="✓ clean.csv + error_report.csv 즉시 분리 추출">✓ Instant clean.csv + error_report.csv</li>
+      </ul>
+      <div class="actions">
+        <a class="cta" href="#pricing" data-en="Buy Lifetime App on Gumroad — $15" data-ko="Gumroad에서 평생권 구매 — $15">Buy Lifetime App on Gumroad — $15</a>
+        <a class="cta cta-outline" href="#trial" data-en="Try 20-Row Free Demo" data-ko="20행 무료 체험하기">Try 20-Row Free Demo</a>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <strong data-en="Why Ops &amp; Finance teams use CSV Preflight" data-ko="운영·재무·개발팀이 CSV Preflight를 쓰는 이유">Why Ops &amp; Finance teams use CSV Preflight</strong>
+      <pre>Input:  dirty_export.csv (UTF-8 BOM, spaces, bad rows)
+  ├─ Line #4  chloe@@invalid..com   [Invalid email]
+  ├─ Line #5  CUS-1002              [Duplicate ID]
+  └─ Line #7  2026-13-45            [Invalid date]
+
+Output 1 → clean.csv         (Ready for Stripe/CRM import)
+Output 2 → error_report.csv  (Send back to client to fix)</pre>
+    </div>
+  </section>
+
+  <section class="trial-section" id="trial" aria-labelledby="trial-heading">
+    <h2 id="trial-heading" data-en="Free 20-Row Browser Trial" data-ko="무료 20행 브라우저 체험">Free 20-Row Browser Trial</h2>
+    <div class="trial-box">
+      <div class="trial-controls">
+        <div class="preset-group">
+          <strong style="font-size:13.5px" data-en="Target Preset:" data-ko="대상 프리셋:">Target Preset:</strong>
+          <button type="button" class="t-preset" data-preset="stripe" aria-pressed="true">Stripe</button>
+          <button type="button" class="t-preset" data-preset="notion" aria-pressed="false">Notion</button>
+          <button type="button" class="t-preset" data-preset="crm" aria-pressed="false">CRM</button>
+        </div>
+        <div class="actions">
+          <input type="file" id="trialFile" accept=".csv,text/csv" hidden>
+          <button type="button" id="trialBrowse" data-en="Drop or Choose CSV (Max 20 rows)" data-ko="내 CSV 파일 선택 (최대 20행)">Drop or Choose CSV (Max 20 rows)</button>
+          <button type="button" id="trialSample" data-en="Load Dirty Sample CSV" data-ko="오류 포함 샘플 CSV 불러오기">Load Dirty Sample CSV</button>
+        </div>
+      </div>
+
+      <div id="trialDrop" class="trial-drop" data-en="Drag &amp; drop any .csv here to test locally (processes first 20 data rows in free trial; zero bytes uploaded)." data-ko="여기에 .csv 파일을 드래그&amp;드롭해 테스트하세요 (무료 체험은 상위 20행까지 검증하며 서버로 절대 전송되지 않습니다).">Drag &amp; drop any .csv here to test locally (processes first 20 data rows in free trial; zero bytes uploaded).</div>
+
+      <div id="limitNotice" class="limit-banner" hidden></div>
+
+      <div class="trial-stats">
+        <div class="t-stat"><span data-en="Checked Rows (Max 20)" data-ko="검증된 행 (최대 20행)">Checked Rows (Max 20)</span><strong id="tTotal">0</strong></div>
+        <div class="t-stat ok"><span data-en="Clean Rows" data-ko="정상 행 (clean.csv)">Clean Rows</span><strong id="tClean">0</strong></div>
+        <div class="t-stat err"><span data-en="Error Rows" data-ko="오류 행 (error_report)">Error Rows</span><strong id="tErr">0</strong></div>
+        <div class="t-stat"><span data-en="BOM / Space Fixes" data-ko="BOM·공백·날짜 자동정제">BOM / Space Fixes</span><strong id="tFix">0</strong></div>
+      </div>
+
+      <div class="table-scroll" id="trialTable"></div>
+    </div>
+  </section>
+
+  <section class="pricing-section" id="pricing" aria-labelledby="pricing-heading">
+    <h2 id="pricing-heading" data-en="One Price. Lifetime Local Ownership." data-ko="구독 없는 $15 평생 소장 라이선스">One Price. Lifetime Local Ownership.</h2>
+    <div class="pricing-grid">
+      <article class="plan">
+        <div>
+          <h3 data-en="Web Trial (Above)" data-ko="웹 무료 체험 (상단)">Web Trial (Above)</h3>
+          <p class="price">$0 <span data-en="/ up to 20 rows" data-ko="/ 최대 20행 체험">/ up to 20 rows</span></p>
+          <ul>
+            <li data-en="Test Stripe, Notion, and CRM preset auto-mapping" data-ko="Stripe·Notion·CRM 프리셋 자동 헤더 매핑 체험">Test Stripe, Notion, and CRM preset auto-mapping</li>
+            <li data-en="Inspect up to 20 rows with error &amp; BOM detection" data-ko="상위 20행까지 오류 하이라이트 및 BOM/공백 감지">Inspect up to 20 rows with error &amp; BOM detection</li>
+            <li data-en="100% in-browser execution" data-ko="100% 브라우저 로컬 실행">100% in-browser execution</li>
+          </ul>
+        </div>
+        <a href="#trial" class="cta cta-outline" style="text-align:center" data-en="Test 20 rows above" data-ko="위에서 20행 무료 체험">Test 20 rows above</a>
+      </article>
+
+      <article class="plan pro">
+        <div>
+          <h3 data-en="CSV Preflight Pro (Offline HTML App)" data-ko="CSV Preflight Pro (오프라인 로컬 앱)">CSV Preflight Pro (Offline HTML App)</h3>
+          <p class="price">$15 <span data-en="one-time lifetime license" data-ko="평생권 단일 결제">one-time lifetime license</span></p>
+          <ul>
+            <li data-en="Unlimited rows &amp; file sizes (runs locally at native browser speed)" data-ko="행 수 제한 없음 — 대용량 CSV도 로컬 메모리에서 초고속 처리">Unlimited rows &amp; file sizes (runs locally at native browser speed)</li>
+            <li data-en="Instant 1-click download of clean.csv + error_report.csv" data-ko="정제 완료된 clean.csv + 상세 사유가 담긴 error_report.csv 원클릭 다운로드">Instant 1-click download of clean.csv + error_report.csv</li>
+            <li data-en="Custom header mapping, inline cell editing &amp; formula-injection guard" data-ko="커스텀 컬럼 매핑, 표 안 인라인 오타 즉시 수정, 엑셀 수식 인젝션 방어">Custom header mapping, inline cell editing &amp; formula-injection guard</li>
+            <li data-en="Zero external libraries, zero network calls (CSP connect-src 'none' locked)" data-ko="외부 서버·라이브러리 0% 단일 HTML 파일 (인터넷을 꺼도 100% 작동)">Zero external libraries, zero network calls (CSP connect-src 'none' locked)</li>
+          </ul>
+        </div>
+        <div>
+          <!-- Replace href with your published Gumroad product link e.g. https://yourhandle.gumroad.com/l/csv-preflight -->
+          <a class="cta" id="gumroadBtn" href="https://5760422196301.gumroad.com/l/cppmaq" target="_blank" rel="noopener noreferrer" style="width:100%;text-align:center" data-en="Buy on Gumroad — $15 Lifetime" data-ko="Gumroad에서 구매하기 — $15 평생권">Buy on Gumroad — $15 Lifetime</a>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p data-en="Local Data Privacy Notice: CSV Preflight processes files strictly inside your browser's local memory using the HTML5 FileReader API. No customer records, emails, financial amounts, or filenames are ever uploaded, logged, or transmitted to any server. Safe for GDPR/CCPA internal data hygiene workflows." data-ko="개인정보 로컬 처리 고지: CSV Preflight는 모든 CSV 파일을 사용자 브라우저 로컬 메모리(FileReader API) 내부에서만 처리합니다. 고객 이메일·결제 금액·식별자 등 어떠한 데이터도 외부 서버로 업로드하거나 수집·저장하지 않으므로 사내 개인정보·정산 데이터 정제에 안전하게 사용할 수 있습니다.">Local Data Privacy Notice: CSV Preflight processes files strictly inside your browser's local memory using the HTML5 FileReader API. No customer records, emails, financial amounts, or filenames are ever uploaded, logged, or transmitted to any server. Safe for GDPR/CCPA internal data hygiene workflows.</p>
+  <p data-en="Stripe, Notion, and other product names are trademarks of their respective owners; CSV Preflight is not affiliated with or endorsed by them." data-ko="Stripe, Notion 등 제품명은 각 소유자의 상표이며 CSV Preflight는 이들과 제휴·보증 관계가 없습니다.">Stripe, Notion, and other product names are trademarks of their respective owners; CSV Preflight is not affiliated with or endorsed by them.</p>
+</footer>
+
+<script>
+"use strict";
+const FREE_LIMIT = 20;
+const PRESETS = {
+  stripe: [
+    { key: "customer_id", type: "id", req: true, aliases: ["customerid", "custid", "id"] },
+    { key: "email", type: "email", req: true, aliases: ["email", "emailaddress", "owneremail"] },
+    { key: "name", type: "text", req: true, aliases: ["name", "fullname", "title"] },
+    { key: "amount", type: "number", req: true, aliases: ["amount", "total", "dealvalue", "mrr"] },
+    { key: "created_at", type: "date", req: true, aliases: ["createdat", "createddate", "date", "signupdate", "duedate"] }
+  ],
+  notion: [
+    { key: "record_id", type: "id", req: true, aliases: ["recordid", "id", "custid", "customerid"] },
+    { key: "title", type: "text", req: true, aliases: ["title", "name", "fullname"] },
+    { key: "owner_email", type: "email", req: true, aliases: ["owneremail", "email", "emailaddress"] },
+    { key: "due_date", type: "date", req: true, aliases: ["duedate", "createddate", "date", "createdat"] }
+  ],
+  crm: [
+    { key: "contact_id", type: "id", req: true, aliases: ["contactid", "id", "custid", "customerid"] },
+    { key: "email", type: "email", req: true, aliases: ["email", "emailaddress"] },
+    { key: "full_name", type: "text", req: true, aliases: ["fullname", "name"] },
+    { key: "signup_date", type: "date", req: true, aliases: ["signupdate", "createddate", "date"] },
+    { key: "deal_value", type: "number", req: false, aliases: ["dealvalue", "amount", "mrr"] }
+  ]
+};
+
+const SAMPLE = "\uFEFFCust ID , Full Name , Email Address , Amount ($) , Created Date\n"
+  + "CUS-101, Alice Kim , alice@acme.io , \"$1,200.00\" , 2026-03-14\n"
+  + "CUS-102, Bob Lee , bob@@broken..com , 490 , 03/18/2026\n"
+  + "CUS-102, Duplicate ID Row , bob2@globex.com , 300 , 2026-03-19\n"
+  + "CUS-104,   , missing.name@initech.org , 199 , 2026-03-22\n"
+  + "CUS-105, Elena Rossi , elena@rossi.design , $2,400 , 2026-13-45\n"
+  + "CUS-106, Frank Wu , frank@waystar.co , NOT_A_NUM , 2026-04-02\n";
+
+let currentRaw = SAMPLE;
+let currentPreset = "stripe";
+
+function norm(s) { return String(s || "").replace(/[\uFEFF\u200B-\u200D]/g, "").toLowerCase().replace(/[^a-z0-9]/g, ""); }
+
+function parseSimpleCSV(raw) {
+  const hasBom = raw.charCodeAt(0) === 0xFEFF;
+  const text = hasBom ? raw.slice(1) : raw;
+  const rows = [];
+  let row = [], field = "", q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) {
+      if (c === '"' && text[i + 1] === '"') { field += '"'; i++; }
+      else if (c === '"') q = false;
+      else field += c;
+    } else if (c === '"' && !field.length) q = true;
+    else if (c === ",") { row.push(field); field = ""; }
+    else if (c === "\r" || c === "\n") {
+      if (c === "\r" && text[i + 1] === "\n") i++;
+      row.push(field); field = "";
+      if (row.length > 1 || row[0] !== "") rows.push(row);
+      row = [];
+    } else field += c;
+  }
+  if (field.length || row.length) { row.push(field); rows.push(row); }
+  return { hasBom, headers: rows[0] || [], data: rows.slice(1) };
+}
+
+function checkDate(v) {
+  let y, m, d;
+  const a = /^(\d{4})[-/](\d{1,2})[-/](\d{1,2})$/.exec(v);
+  const b = /^(\d{1,2})[-/](\d{1,2})[-/](\d{4})$/.exec(v);
+  if (a) { y = +a[1]; m = +a[2]; d = +a[3]; }
+  else if (b) { m = +b[1]; d = +b[2]; y = +b[3]; }
+  else return null;
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== m - 1 || dt.getUTCDate() !== d) return null;
+  return String(y).padStart(4, "0") + "-" + String(m).padStart(2, "0") + "-" + String(d).padStart(2, "0");
+}
+
+function runTrial() {
+  const en = document.documentElement.lang === "en";
+  const parsed = parseSimpleCSV(currentRaw);
+  const schema = PRESETS[currentPreset];
+  const normHeaders = parsed.headers.map(norm);
+  const map = schema.map((col) => normHeaders.findIndex((nh) => col.aliases.some((al) => nh === al || (nh && nh.includes(al)))));
+
+  const totalSourceRows = parsed.data.length;
+  const slice = parsed.data.slice(0, FREE_LIMIT);
+  const notice = document.getElementById("limitNotice");
+  if (totalSourceRows > FREE_LIMIT) {
+    notice.hidden = false;
+    notice.textContent = en
+      ? "Free web trial checked the first 20 rows (" + (totalSourceRows - FREE_LIMIT) + " additional rows locked). Get CSV Preflight Pro ($15) for unlimited rows & clean.csv download."
+      : "무료 웹 체험은 상위 20행까지만 검사합니다 (추가 " + (totalSourceRows - FREE_LIMIT) + "행 잠김). 무제한 행 처리와 clean.csv 다운로드는 Gumroad $15 평생권에서 제공됩니다.";
+  } else {
+    notice.hidden = true;
+  }
+
+  let fixes = parsed.hasBom ? 1 : 0;
+  const seen = new Set();
+  let cleanCount = 0, errCount = 0;
+
+  const tableWrap = document.getElementById("trialTable");
+  tableWrap.replaceChildren();
+  const table = document.createElement("table");
+  const thead = document.createElement("thead");
+  const htr = document.createElement("tr");
+  ["#", ...schema.map((c) => c.key), en ? "Preflight Diagnosis" : "검증 결과"].forEach((t) => {
+    const th = document.createElement("th");
+    th.textContent = t;
+    htr.append(th);
+  });
+  thead.append(htr);
+
+  const tbody = document.createElement("tbody");
+  slice.forEach((rawRow, rIdx) => {
+    const tr = document.createElement("tr");
+    const rowErrs = [];
+    const tdNum = document.createElement("td");
+    tdNum.textContent = String(rIdx + 2);
+    tr.append(tdNum);
+
+    schema.forEach((col, cIdx) => {
+      const td = document.createElement("td");
+      const srcIdx = map[cIdx];
+      let val = srcIdx >= 0 ? String(rawRow[srcIdx] || "") : "";
+      if (val !== val.trim()) { val = val.trim(); fixes++; }
+
+      let bad = "";
+      if (!val && col.req) bad = en ? "Missing" : "필수값 누락";
+      else if (val) {
+        if (col.type === "id") {
+          const k = val.toLowerCase();
+          if (seen.has(k)) bad = en ? "Duplicate ID" : "중복 ID";
+          else seen.add(k);
+        } else if (col.type === "email" && (val.includes("..") || !/^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/.test(val))) {
+          bad = en ? "Invalid email" : "이메일 오류";
+        } else if (col.type === "date") {
+          const iso = checkDate(val);
+          if (!iso) bad = en ? "Invalid date" : "날짜 오류";
+          else if (iso !== val) { val = iso; fixes++; }
+        } else if (col.type === "number") {
+          const cleaned = val.replace(/^[$€£₩,\s]+/g, "").replace(/,/g, "");
+          if (Number.isNaN(Number(cleaned)) || cleaned === "") bad = en ? "Invalid number" : "숫자 오류";
+          else if (cleaned !== val) { val = cleaned; fixes++; }
+        }
+      }
+      td.textContent = val || "—";
+      if (bad) {
+        td.className = "bad-cell";
+        rowErrs.push(col.key + ": " + bad);
+      }
+      tr.append(td);
+    });
+
+    const tdDiag = document.createElement("td");
+    if (rowErrs.length) {
+      errCount++;
+      tr.className = "bad";
+      tdDiag.style.color = "var(--err)";
+      tdDiag.style.fontWeight = "700";
+      tdDiag.textContent = rowErrs.join(" · ");
+    } else {
+      cleanCount++;
+      tdDiag.style.color = "var(--ok)";
+      tdDiag.style.fontWeight = "700";
+      tdDiag.textContent = en ? "Ready for clean.csv" : "정상 (clean.csv)";
+    }
+    tr.append(tdDiag);
+    tbody.append(tr);
+  });
+
+  table.append(thead, tbody);
+  tableWrap.append(table);
+
+  document.getElementById("tTotal").textContent = String(slice.length);
+  document.getElementById("tClean").textContent = String(cleanCount);
+  document.getElementById("tErr").textContent = String(errCount);
+  document.getElementById("tFix").textContent = String(fixes);
+}
+
+for (const btn of document.querySelectorAll(".t-preset")) {
+  btn.addEventListener("click", () => {
+    currentPreset = btn.dataset.preset;
+    for (const b of document.querySelectorAll(".t-preset")) b.setAttribute("aria-pressed", String(b === btn));
+    runTrial();
+  });
+}
+
+document.getElementById("trialSample").addEventListener("click", () => {
+  currentRaw = SAMPLE;
+  runTrial();
+});
+
+document.getElementById("trialBrowse").addEventListener("click", () => document.getElementById("trialFile").click());
+document.getElementById("trialFile").addEventListener("change", async (e) => {
+  const f = e.target.files?.[0];
+  if (!f) return;
+  currentRaw = await f.text();
+  runTrial();
+});
+
+const drop = document.getElementById("trialDrop");
+drop.addEventListener("dragover", (e) => e.preventDefault());
+drop.addEventListener("drop", async (e) => {
+  e.preventDefault();
+  const f = e.dataTransfer?.files?.[0];
+  if (!f) return;
+  currentRaw = await f.text();
+  runTrial();
+});
+
+for (const btn of document.querySelectorAll("[data-lang]")) {
+  btn.addEventListener("click", () => {
+    const lang = btn.dataset.lang;
+    document.documentElement.lang = lang;
+    for (const el of document.querySelectorAll("[data-en]")) el.textContent = el.dataset[lang];
+    for (const b of document.querySelectorAll("[data-lang]")) b.setAttribute("aria-pressed", String(b === btn));
+    runTrial();
+  });
+}
+
+runTrial();
+</script>
+</body>
+</html>

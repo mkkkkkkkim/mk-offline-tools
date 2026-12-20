@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StickerKit Studio (Free 3-Sticker Trial) — Local Sticker &amp; Emote Tool</title>
+<style>
+  :root {
+    --bg: #0f1115;
+    --panel: #171a21;
+    --panel-2: #1f242e;
+    --border: #2c3342;
+    --text: #f1f4f9;
+    --muted: #9aa4b5;
+    --accent: #6c63ff;
+    --accent-hover: #5a52e8;
+    --gumroad: #16a34a;
+    --chat-blue: #b2c7d9;
+    --discord-dark: #313338;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Pretendard", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.45;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  header {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; padding: 13px 20px; background: var(--panel);
+    border-bottom: 1px solid var(--border); flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.05rem; }
+  .badge {
+    font-size: 0.72rem; padding: 3px 9px; border-radius: 999px;
+    background: rgba(245, 158, 11, 0.16); color: #fbbf24;
+    border: 1px solid rgba(245, 158, 11, 0.4); font-weight: 700;
+  }
+  .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  button, .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    background: var(--panel-2); color: var(--text); border: 1px solid var(--border);
+    border-radius: 8px; padding: 8px 13px; font-size: 0.84rem; font-weight: 600;
+    cursor: pointer; text-decoration: none;
+  }
+  button:hover, .btn:hover { border-color: #4b5568; background: #262c38; }
+  .btn.buy { background: var(--gumroad); border-color: #22c55e; color: #fff; }
+  button:disabled { opacity: 0.45; cursor: not-allowed; }
+  svg.icon {
+    width: 16px; height: 16px; stroke: currentColor; stroke-width: 1.8;
+    fill: none; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0;
+  }
+  .trial-banner {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 10px 20px; background: rgba(108, 99, 255, 0.14);
+    border-bottom: 1px solid rgba(108, 99, 255, 0.38); font-size: 0.84rem; flex-wrap: wrap;
+  }
+  .notice-bar {
+    display: none; padding: 9px 20px; background: rgba(245, 158, 11, 0.14);
+    border-bottom: 1px solid rgba(245, 158, 11, 0.4); color: #fcd34d; font-size: 0.82rem;
+  }
+  .notice-bar.show { display: block; }
+  .layout { display: grid; grid-template-columns: 340px 1fr; min-height: calc(100vh - 145px); }
+  aside {
+    background: var(--panel); border-right: 1px solid var(--border);
+    padding: 16px; display: flex; flex-direction: column; gap: 14px;
+  }
+  .ctrl-group {
+    background: var(--panel-2); border: 1px solid var(--border);
+    border-radius: 10px; padding: 13px; display: flex; flex-direction: column; gap: 9px;
+  }
+  .ctrl-title { display: flex; align-items: center; font-size: 0.87rem; font-weight: 700; }
+  .step-num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 20px; height: 20px; border-radius: 50%; background: var(--accent);
+    color: #fff; font-size: 0.72rem; margin-right: 7px;
+  }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.79rem; color: var(--muted); }
+  .val { color: var(--text); font-weight: 600; }
+  input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+  input[type="color"] { width: 32px; height: 25px; border: 1px solid var(--border); border-radius: 6px; background: transparent; cursor: pointer; }
+  .chip-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .chip {
+    padding: 7px 6px; font-size: 0.76rem; border-radius: 7px; background: var(--panel);
+    border: 1px solid var(--border); text-align: center; cursor: pointer; color: var(--muted); font-weight: 600;
+  }
+  .chip.active { background: rgba(108, 99, 255, 0.22); border-color: var(--accent); color: #fff; }
+  main { padding: 18px; display: flex; flex-direction: column; gap: 16px; }
+  .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .bg-switcher { display: flex; align-items: center; gap: 6px; font-size: 0.8rem; color: var(--muted); }
+  .swatch { width: 24px; height: 24px; border-radius: 6px; border: 2px solid var(--border); cursor: pointer; }
+  .swatch.active { border-color: var(--accent); }
+  .swatch.checker {
+    background-image: linear-gradient(45deg, #ccc 25%, transparent 25%),
+      linear-gradient(-45deg, #ccc 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, #ccc 75%),
+      linear-gradient(-45deg, transparent 75%, #ccc 75%);
+    background-size: 10px 10px; background-position: 0 0, 0 5px, 5px -5px, -5px 0; background-color: #fff;
+  }
+  .dropzone {
+    border: 2px dashed var(--border); border-radius: 12px; padding: 26px 16px;
+    text-align: center; background: rgba(23, 26, 33, 0.6); cursor: pointer;
+  }
+  .dropzone h3 { font-size: 0.96rem; margin: 7px 0 4px; }
+  .dropzone p { font-size: 0.79rem; color: var(--muted); }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 14px; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; }
+  .preview-wrap { aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; padding: 10px; position: relative; }
+  .preview-wrap.bg-checker {
+    background-image: linear-gradient(45deg, #d8dde6 25%, transparent 25%),
+      linear-gradient(-45deg, #d8dde6 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, #d8dde6 75%),
+      linear-gradient(-45deg, transparent 75%, #d8dde6 75%);
+    background-size: 16px 16px; background-position: 0 0, 0 8px, 8px -8px, -8px 0; background-color: #f8fafc;
+  }
+  .preview-wrap.bg-discord { background: var(--discord-dark); }
+  .preview-wrap.bg-chat { background: var(--chat-blue); }
+  .preview-wrap.bg-white { background: #ffffff; }
+  .preview-wrap canvas { max-width: 100%; max-height: 100%; object-fit: contain; }
+  .card-idx { position: absolute; top: 8px; left: 8px; background: rgba(15, 17, 21, 0.78); color: #fff; font-size: 0.72rem; font-weight: 700; padding: 2px 7px; border-radius: 6px; }
+  .card-del { position: absolute; top: 8px; right: 8px; width: 26px; height: 26px; padding: 0; border-radius: 6px; background: rgba(15, 17, 21, 0.78); color: #f87171; border: none; }
+  .card-foot { padding: 10px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .card-meta { overflow: hidden; font-size: 0.75rem; }
+  .card-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
+  .card-dim { color: var(--muted); font-size: 0.71rem; }
+  footer { padding: 12px 20px; border-top: 1px solid var(--border); background: var(--panel); color: var(--muted); font-size: 0.73rem; text-align: center; }
+  @media (max-width: 820px) {
+    .layout { grid-template-columns: 1fr; }
+    aside { border-right: none; border-bottom: 1px solid var(--border); }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <svg class="icon" viewBox="0 0 24 24"><path d="M12 3l1.9 5.8H20l-4.9 3.6 1.9 5.8L12 14.6l-5 3.6 1.9-5.8L4 8.8h6.1z"/></svg>
+    <span>StickerKit Studio</span>
+    <span class="badge" data-i18n="trialBadge">Free Trial (Max 3)</span>
+  </div>
+  <div class="header-actions">
+    <button type="button" id="langBtn">KR / EN</button>
+    <button type="button" id="sampleBtn" data-i18n="sampleBtn">Load 3 Samples</button>
+    <button type="button" id="clearBtn" disabled data-i18n="clearBtn">Clear</button>
+    <a class="btn buy" href="https://5760422196301.gumroad.com/l/lysrhj" target="_blank" rel="noopener" data-i18n="buyTop">Unlock Unlimited + ZIP ($15)</a>
+  </div>
+</header>
+
+<div class="trial-banner">
+  <span data-i18n="trialMsg">Free Trial Build: Test up to 3 stickers directly in your browser. Upgrade on Gumroad ($15) for unlimited batch ZIP export &amp; offline Pro file.</span>
+  <a class="btn buy" href="https://5760422196301.gumroad.com/l/lysrhj" target="_blank" rel="noopener" data-i18n="buyBtn">Get Pro on Gumroad — $15</a>
+</div>
+
+<div id="noticeBar" class="notice-bar"></div>
+
+<div class="layout">
+  <aside>
+    <div class="ctrl-group">
+      <div class="ctrl-title"><span class="step-num">1</span><span data-i18n="step1">Background Cutout &amp; Defringe</span></div>
+      <div class="chip-grid" id="bgModeGroup">
+        <div class="chip active" data-mode="flood" data-i18n="modeFlood">Outer Flood (Keep Eyes)</div>
+        <div class="chip" data-mode="global" data-i18n="modeGlobal">Global Color Key</div>
+        <div class="chip" data-mode="auto" data-i18n="modeAuto">Auto Corner Pick</div>
+        <div class="chip" data-mode="off" data-i18n="modeOff">Keep Original</div>
+      </div>
+      <div class="row"><span data-i18n="keyColor">Key Color</span><input type="color" id="keyColor" value="#ffffff"></div>
+      <div class="row"><span data-i18n="tolerance">Tolerance</span><span class="val" id="tolVal">28</span></div>
+      <input type="range" id="tolerance" min="0" max="100" value="28">
+      <div class="row"><span data-i18n="defringe">Halo Defringe</span><span class="val" id="defringeVal">1px</span></div>
+      <input type="range" id="defringe" min="0" max="3" step="1" value="1">
+    </div>
+
+    <div class="ctrl-group">
+      <div class="ctrl-title"><span class="step-num">2</span><span data-i18n="step2">De-AI Tone &amp; Palette</span></div>
+      <div class="chip-grid" id="toneGroup">
+        <div class="chip active" data-tone="handdrawn" data-i18n="toneHand">Soft Hand-Drawn</div>
+        <div class="chip" data-tone="pastel" data-i18n="tonePastel">Planner Pastel</div>
+        <div class="chip" data-tone="crisp" data-i18n="toneCrisp">Crisp Cel-Shade</div>
+        <div class="chip" data-tone="none" data-i18n="toneNone">Original Tone</div>
+      </div>
+      <div class="row"><span data-i18n="saturation">Saturation</span><span class="val" id="satVal">-8</span></div>
+      <input type="range" id="saturation" min="-50" max="50" value="-8">
+      <div class="row"><span data-i18n="contrast">Contrast</span><span class="val" id="conVal">-6</span></div>
+      <input type="range" id="contrast" min="-40" max="40" value="-6">
+    </div>
+
+    <div class="ctrl-group">
+      <div class="ctrl-title"><span class="step-num">3</span><span data-i18n="step3">Platform Preset &amp; Margin</span></div>
+      <div class="chip-grid" id="sizeGroup">
+        <div class="chip active" data-w="512" data-h="512">Etsy / GoodNotes 512</div>
+        <div class="chip" data-w="128" data-h="128">Discord 128×128</div>
+        <div class="chip" data-w="112" data-h="112">Twitch 112×112</div>
+        <div class="chip" data-w="300" data-h="300">iMessage 300×300</div>
+        <div class="chip" data-w="370" data-h="320">LINE 370×320</div>
+        <div class="chip" data-w="360" data-h="360">Kakao 360×360</div>
+      </div>
+      <div class="row"><span data-i18n="padding">Safe Margin</span><span class="val" id="padVal">8%</span></div>
+      <input type="range" id="padding" min="0" max="22" value="8">
+      <label class="row" style="cursor:pointer;">
+        <span data-i18n="autoTrim">Auto-trim &amp; center character</span>
+        <input type="checkbox" id="autoTrim" checked>
+      </label>
+    </div>
+
+    <a class="btn buy" href="https://5760422196301.gumroad.com/l/lysrhj" target="_blank" rel="noopener" data-i18n="unlockZip">Unlock Batch .ZIP Export ($15)</a>
+  </aside>
+
+  <main>
+    <div class="toolbar">
+      <div class="bg-switcher">
+        <span data-i18n="bgCheck">Halo Check:</span>
+        <div class="swatch checker active" data-bg="bg-checker"></div>
+        <div class="swatch" style="background:#313338" data-bg="bg-discord"></div>
+        <div class="swatch" style="background:#b2c7d9" data-bg="bg-chat"></div>
+        <div class="swatch" style="background:#ffffff" data-bg="bg-white"></div>
+      </div>
+      <div class="row"><span id="countLabel">0 / 3 trial slots used</span></div>
+    </div>
+
+    <input type="file" id="fileInput" accept="image/*" multiple hidden>
+    <div id="dropzone" class="dropzone">
+      <svg class="icon" style="width:28px;height:28px;color:var(--accent)" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+      <h3 data-i18n="dropTitle">Drop up to 3 sticker images to test live</h3>
+      <p data-i18n="dropSub">Processed locally inside your browser · No server upload</p>
+    </div>
+
+    <div id="cards" class="cards"></div>
+  </main>
+</div>
+
+<footer data-i18n="legalFooter">
+  Independent creator tool. Not affiliated with or endorsed by Discord, Twitch, Apple, Etsy, GoodNotes, Kakao, or LY Corp/LINE. Users are solely responsible for ensuring they hold the rights to any images they upload, process, or distribute.
+</footer>
+
+<script>
+(() => {
+  // Hardcoded 3-sticker cap in dedicated public trial build (no query-param bypass)
+  const HARD_LIMIT = 3;
+
+  const I18N = {
+    en: {
+      trialBadge: 'Free Trial (Max 3)',
+      sampleBtn: 'Load 3 Samples',
+      clearBtn: 'Clear',
+      buyTop: 'Unlock Unlimited + ZIP ($15)',
+      trialMsg: 'Free Trial Build: Test up to 3 stickers directly in your browser. Upgrade on Gumroad ($15) for unlimited batch ZIP export & offline Pro file.',
+      buyBtn: 'Get Pro on Gumroad — $15',
+      step1: 'Background Cutout & Defringe',
+      modeFlood: 'Outer Flood (Keep Eyes)',
+      modeGlobal: 'Global Color Key',
+      modeAuto: 'Auto Corner Pick',
+      modeOff: 'Keep Original',
+      keyColor: 'Key Color',
+      tolerance: 'Tolerance',
+      defringe: 'Halo Defringe',
+      step2: 'De-AI Tone & Palette',
+      toneHand: 'Soft Hand-Drawn',
+      tonePastel: 'Planner Pastel',
+      toneCrisp: 'Crisp Cel-Shade',
+      toneNone: 'Original Tone',
+      saturation: 'Saturation',
+      contrast: 'Contrast',
+      step3: 'Platform Preset & Margin',
+      padding: 'Safe Margin',
+      autoTrim: 'Auto-trim & center character',
+      unlockZip: 'Unlock Batch .ZIP Export ($15)',
+      bgCheck: 'Halo Check:',
+      dropTitle: 'Drop up to 3 sticker images to test live',
+      dropSub: 'Processed locally inside your browser · No server upload',
+      legalFooter: 'Independent creator tool. Not affiliated with or endorsed by Discord, Twitch, Apple, Etsy, GoodNotes, Kakao, or LY Corp/LINE. Users are solely responsible for ensuring they hold the rights to any images they upload, process, or distribute.',
+      loaded: n => `${n} / ${HARD_LIMIT} trial slots used`,
+      limitHit: 'Trial limit (3 stickers) reached. Get StickerKit Studio Pro ($15) on Gumroad for unlimited batch processing.',
+      skipped: names => `Skipped unreadable image(s): ${names.join(', ')}`
+    },
+    ko: {
+      trialBadge: '무료 체험판 (최대 3장)',
+      sampleBtn: '샘플 3장 체험',
+      clearBtn: '비우기',
+      buyTop: '무제한 Pro 평생권 ($15)',
+      trialMsg: '무료 체험 빌드: 최대 3장까지 브라우저에서 즉시 테스트할 수 있습니다. 무제한 일괄 ZIP 변환 및 오프라인 본품은 Gumroad($15)에서 즉시 다운로드하세요.',
+      buyBtn: 'Gumroad 평생권 구매 — $15',
+      step1: '배경 투명화 & 흰테 제거',
+      modeFlood: '외곽 배경만 (흰눈 보호)',
+      modeGlobal: '전체 색상 제거',
+      modeAuto: '모서리 자동 추출',
+      modeOff: '원본 유지',
+      keyColor: '제거 기준색',
+      tolerance: '허용치',
+      defringe: '외곽 흰테 제거',
+      step2: 'AI 티 제거 · 색감 통일',
+      toneHand: '부드러운 손그림',
+      tonePastel: '다꾸 파스텔',
+      toneCrisp: '선명한 일러스트',
+      toneNone: '보정 없음',
+      saturation: '채도',
+      contrast: '대비',
+      step3: '플랫폼 규격 & 여백 정렬',
+      padding: '안전 여백',
+      autoTrim: '투명 여백 크롭 후 중앙 정렬',
+      unlockZip: '무제한 .ZIP 일괄 저장 잠금해제 ($15)',
+      bgCheck: '배경 검수:',
+      dropTitle: '최대 3장의 스티커를 드래그해 무료로 체험하세요',
+      dropSub: '브라우저 로컬 처리 · 외부 서버 미전송',
+      legalFooter: '본 도구는 독립 크리에이터 유틸리티이며 Discord, Twitch, Apple, Etsy, GoodNotes, Kakao, LY Corp/LINE과 제휴·보증 관계가 없습니다. 업로드·가공·판매하는 이미지의 권리 책임은 사용자에게 있습니다.',
+      loaded: n => `${n} / ${HARD_LIMIT}장 체험 중`,
+      limitHit: '무료 체험 한도(3장)에 도달했습니다. Gumroad에서 Pro 평생권($15) 구매 시 무제한 일괄 ZIP 변환이 가능합니다.',
+      skipped: names => `읽을 수 없는 이미지 건너뜀: ${names.join(', ')}`
+    }
+  };
+
+  const state = {
+    lang: 'en', items: [], bgMode: 'flood', keyColor: [255, 255, 255],
+    tolerance: 28, defringe: 1, tone: 'handdrawn', saturation: -8, contrast: -6,
+    targetW: 512, targetH: 512, padding: 8, autoTrim: true, previewBg: 'bg-checker'
+  };
+
+  const els = {
+    noticeBar: document.getElementById('noticeBar'),
+    dropzone: document.getElementById('dropzone'),
+    fileInput: document.getElementById('fileInput'),
+    cards: document.getElementById('cards'),
+    countLabel: document.getElementById('countLabel'),
+    clearBtn: document.getElementById('clearBtn'),
+    sampleBtn: document.getElementById('sampleBtn'),
+    langBtn: document.getElementById('langBtn'),
+    keyColor: document.getElementById('keyColor'),
+    tolerance: document.getElementById('tolerance'),
+    tolVal: document.getElementById('tolVal'),
+    defringe: document.getElementById('defringe'),
+    defringeVal: document.getElementById('defringeVal'),
+    saturation: document.getElementById('saturation'),
+    satVal: document.getElementById('satVal'),
+    contrast: document.getElementById('contrast'),
+    conVal: document.getElementById('conVal'),
+    padding: document.getElementById('padding'),
+    padVal: document.getElementById('padVal'),
+    autoTrim: document.getElementById('autoTrim')
+  };
+
+  function showNotice(msg) {
+    els.noticeBar.textContent = msg || '';
+    els.noticeBar.classList.toggle('show', Boolean(msg));
+  }
+
+  function applyLang() {
+    const dict = I18N[state.lang];
+    document.documentElement.lang = state.lang;
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      if (dict[el.dataset.i18n]) el.textContent = dict[el.dataset.i18n];
+    });
+    els.countLabel.textContent = dict.loaded(state.items.length);
+  }
+
+  els.langBtn.onclick = () => { state.lang = state.lang === 'en' ? 'ko' : 'en'; applyLang(); };
+
+  function addImagesFromSources(list) {
+    for (const entry of list) {
+      if (state.items.length >= HARD_LIMIT) {
+        showNotice(I18N[state.lang].limitHit);
+        break;
+      }
+      const id = String(Date.now() + Math.random());
+      state.items.push({ id, name: entry.name, img: entry.img, canvas: document.createElement('canvas') });
+    }
+    syncUI();
+    renderAll();
+  }
+
+  function handleFiles(files) {
+    const arr = Array.from(files);
+    if (!arr.length) return;
+    if (state.items.length >= HARD_LIMIT) {
+      showNotice(I18N[state.lang].limitHit);
+      return;
+    }
+    const remain = HARD_LIMIT - state.items.length;
+    const slice = arr.slice(0, remain);
+    if (arr.length > remain) showNotice(I18N[state.lang].limitHit);
+    else showNotice('');
+
+    let settled = 0;
+    const valid = [], failed = [];
+    const done = () => {
+      settled++;
+      if (settled === slice.length) {
+        if (failed.length) showNotice(I18N[state.lang].skipped(failed));
+        if (valid.length) addImagesFromSources(valid);
+      }
+    };
+    slice.forEach(file => {
+      let url = '';
+      try {
+        url = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => { URL.revokeObjectURL(url); valid.push({ name: file.name.replace(/\.[^.]+$/, ''), img }); done(); };
+        img.onerror = () => { URL.revokeObjectURL(url); failed.push(file.name); done(); };
+        img.src = url;
+      } catch (_) {
+        if (url) URL.revokeObjectURL(url);
+        failed.push(file.name); done();
+      }
+    });
+  }
+
+  function processItem(item) {
+    const srcW = item.img.naturalWidth || item.img.width;
+    const srcH = item.img.naturalHeight || item.img.height;
+    const work = document.createElement('canvas');
+    work.width = srcW; work.height = srcH;
+    const wctx = work.getContext('2d', { willReadFrequently: true });
+    wctx.drawImage(item.img, 0, 0);
+    const imgData = wctx.getImageData(0, 0, srcW, srcH);
+    const d = imgData.data;
+    const total = srcW * srcH;
+
+    if (state.bgMode !== 'off') {
+      let kr = state.keyColor[0], kg = state.keyColor[1], kb = state.keyColor[2];
+      if (state.bgMode === 'auto') { kr = d[0]; kg = d[1]; kb = d[2]; }
+      const maxDistSq = Math.pow(state.tolerance * 2.55, 2) * 3;
+      const match = idx => {
+        const p = idx * 4;
+        if (d[p + 3] === 0) return true;
+        const dr = d[p] - kr, dg = d[p + 1] - kg, db = d[p + 2] - kb;
+        return (dr * dr + dg * dg + db * db) <= maxDistSq;
+      };
+      if (state.bgMode === 'global') {
+        for (let i = 0; i < total; i++) if (match(i)) d[i * 4 + 3] = 0;
+      } else {
+        const visited = new Uint8Array(total);
+        const queue = new Int32Array(total);
+        let head = 0, tail = 0;
+        const push = idx => { if (!visited[idx] && match(idx)) { visited[idx] = 1; queue[tail++] = idx; } };
+        for (let x = 0; x < srcW; x++) { push(x); push((srcH - 1) * srcW + x); }
+        for (let y = 0; y < srcH; y++) { push(y * srcW); push(y * srcW + srcW - 1); }
+        while (head < tail) {
+          const curr = queue[head++];
+          d[curr * 4 + 3] = 0;
+          const cx = curr % srcW, cy = (curr / srcW) | 0;
+          if (cx > 0) push(curr - 1);
+          if (cx < srcW - 1) push(curr + 1);
+          if (cy > 0) push(curr - srcW);
+          if (cy < srcH - 1) push(curr + srcW);
+        }
+      }
+      for (let pass = 0; pass < state.defringe; pass++) {
+        const aCopy = new Uint8ClampedArray(total);
+        for (let i = 0; i < total; i++) aCopy[i] = d[i * 4 + 3];
+        for (let y = 1; y < srcH - 1; y++) {
+          for (let x = 1; x < srcW - 1; x++) {
+            const idx = y * srcW + x;
+            if (!aCopy[idx]) continue;
+            if (!aCopy[idx - 1] || !aCopy[idx + 1] || !aCopy[idx - srcW] || !aCopy[idx + srcW]) {
+              const p = idx * 4;
+              const dr = d[p] - kr, dg = d[p + 1] - kg, db = d[p + 2] - kb;
+              d[p + 3] = (dr * dr + dg * dg + db * db <= maxDistSq * 2.4) ? 0 : ((aCopy[idx] * 0.55) | 0);
+            }
+          }
+        }
+      }
+    }
+
+    let sat = state.saturation / 100, con = state.contrast / 100;
+    let warmR = 0, warmB = 0, liftBlack = 0, quantStep = 0;
+    if (state.tone === 'handdrawn') { warmR = 7; warmB = -6; liftBlack = 10; }
+    else if (state.tone === 'pastel') { liftBlack = 22; warmR = 4; warmB = 4; }
+    else if (state.tone === 'crisp') { quantStep = 12; }
+
+    const cFactor = (1 + con) / (1 - con * 0.65), satMul = 1 + sat;
+    for (let i = 0; i < total; i++) {
+      const p = i * 4;
+      if (!d[p + 3]) continue;
+      let r = (d[p] - 128) * cFactor + 128 + warmR;
+      let g = (d[p + 1] - 128) * cFactor + 128;
+      let b = (d[p + 2] - 128) * cFactor + 128 + warmB;
+      if (liftBlack > 0) { const k = (255 - liftBlack) / 255; r = r * k + liftBlack; g = g * k + liftBlack; b = b * k + liftBlack; }
+      const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+      r = lum + (r - lum) * satMul; g = lum + (g - lum) * satMul; b = lum + (b - lum) * satMul;
+      if (quantStep > 0) { r = Math.round(r / quantStep) * quantStep; g = Math.round(g / quantStep) * quantStep; b = Math.round(b / quantStep) * quantStep; }
+      d[p] = r < 0 ? 0 : r > 255 ? 255 : r;
+      d[p + 1] = g < 0 ? 0 : g > 255 ? 255 : g;
+      d[p + 2] = b < 0 ? 0 : b > 255 ? 255 : b;
+    }
+    wctx.putImageData(imgData, 0, 0);
+
+    let minX = 0, minY = 0, maxX = srcW - 1, maxY = srcH - 1;
+    if (state.autoTrim) {
+      minX = srcW; minY = srcH; maxX = -1; maxY = -1;
+      for (let y = 0; y < srcH; y++) {
+        for (let x = 0; x < srcW; x++) {
+          if (d[(y * srcW + x) * 4 + 3] > 10) {
+            if (x < minX) minX = x; if (x > maxX) maxX = x;
+            if (y < minY) minY = y; if (y > maxY) maxY = y;
+          }
+        }
+      }
+      if (maxX < minX) { minX = 0; minY = 0; maxX = srcW - 1; maxY = srcH - 1; }
+    }
+    const cropW = maxX - minX + 1, cropH = maxY - minY + 1;
+    const outW = state.targetW, outH = state.targetH;
+    item.canvas.width = outW; item.canvas.height = outH;
+    const octx = item.canvas.getContext('2d');
+    octx.clearRect(0, 0, outW, outH);
+    const scale = Math.min(Math.max(1, outW * (1 - state.padding / 50)) / cropW, Math.max(1, outH * (1 - state.padding / 50)) / cropH);
+    const drawW = Math.round(cropW * scale), drawH = Math.round(cropH * scale);
+    octx.drawImage(work, minX, minY, cropW, cropH, Math.round((outW - drawW) / 2), Math.round((outH - drawH) / 2), drawW, drawH);
+  }
+
+  function renderAll() {
+    state.items.forEach(item => {
+      try {
+        processItem(item);
+        const dimEl = document.getElementById('dim-' + item.id);
+        if (dimEl) dimEl.textContent = `${state.targetW} × ${state.targetH} PNG`;
+      } catch (_) {}
+    });
+  }
+
+  function syncUI() {
+    els.cards.innerHTML = '';
+    state.items.forEach((item, idx) => {
+      const num = String(idx + 1).padStart(2, '0');
+      const card = document.createElement('div');
+      card.className = 'card';
+      const wrap = document.createElement('div');
+      wrap.className = `preview-wrap ${state.previewBg}`;
+      wrap.appendChild(item.canvas);
+
+      const badge = document.createElement('span');
+      badge.className = 'card-idx'; badge.textContent = num;
+      wrap.appendChild(badge);
+
+      const del = document.createElement('button');
+      del.type = 'button'; del.className = 'card-del'; del.textContent = '×';
+      del.onclick = () => { state.items = state.items.filter(x => x.id !== item.id); syncUI(); };
+      wrap.appendChild(del);
+
+      const foot = document.createElement('div');
+      foot.className = 'card-foot';
+      foot.innerHTML = `<div class="card-meta"><div class="card-name">${num}_${item.name.replace(/[<>&"']/g, '')}</div><div class="card-dim" id="dim-${item.id}">${state.targetW} × ${state.targetH} PNG</div></div>`;
+      const dl = document.createElement('button');
+      dl.type = 'button'; dl.textContent = 'PNG';
+      dl.onclick = () => {
+        item.canvas.toBlob(blob => {
+          if (!blob) return;
+          const u = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = u; a.download = `${num}_${item.name}_${state.targetW}x${state.targetH}.png`;
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(u), 1200);
+        }, 'image/png');
+      };
+      foot.appendChild(dl);
+      card.appendChild(wrap); card.appendChild(foot);
+      els.cards.appendChild(card);
+    });
+    els.clearBtn.disabled = state.items.length === 0;
+    els.countLabel.textContent = I18N[state.lang].loaded(state.items.length);
+  }
+
+  els.clearBtn.onclick = () => { state.items = []; showNotice(''); syncUI(); };
+  els.sampleBtn.onclick = () => {
+    state.items = [];
+    const specs = [
+      { name: 'gg_bear', body: '#ffb347', cheek: '#ff6b6b', label: 'GG!' },
+      { name: 'hype_bunny', body: '#7ee8fa', cheek: '#ff8fab', label: 'HYPE' },
+      { name: 'cozy_cat', body: '#fde047', cheek: '#fb7185', label: 'NICE' }
+    ];
+    const loaded = [];
+    let count = 0;
+    specs.forEach(sp => {
+      const c = document.createElement('canvas'); c.width = 480; c.height = 480;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, 480, 480);
+      ctx.fillStyle = sp.body; ctx.strokeStyle = '#2b2d42'; ctx.lineWidth = 12;
+      ctx.beginPath(); ctx.arc(155, 130, 48, 0, Math.PI * 2); ctx.arc(325, 130, 48, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.arc(240, 250, 140, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#2b2d42'; ctx.beginPath(); ctx.arc(190, 230, 18, 0, Math.PI * 2); ctx.arc(290, 230, 18, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(185, 224, 7, 0, Math.PI * 2); ctx.arc(285, 224, 7, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = sp.cheek; ctx.beginPath(); ctx.arc(155, 265, 22, 0, Math.PI * 2); ctx.arc(325, 265, 22, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#ffffff'; ctx.strokeStyle = '#2b2d42'; ctx.lineWidth = 8;
+      ctx.beginPath(); ctx.roundRect(140, 385, 200, 56, 28); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#2b2d42'; ctx.font = 'bold 28px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(sp.label, 240, 423);
+      const img = new Image();
+      img.onload = () => { loaded.push({ name: sp.name, img }); if (++count === 3) addImagesFromSources(loaded); };
+      img.src = c.toDataURL('image/png');
+    });
+  };
+
+  els.dropzone.onclick = () => els.fileInput.click();
+  els.fileInput.onchange = e => { handleFiles(e.target.files); els.fileInput.value = ''; };
+  els.dropzone.ondragover = e => e.preventDefault();
+  els.dropzone.ondrop = e => { e.preventDefault(); handleFiles(e.dataTransfer.files); };
+
+  document.getElementById('bgModeGroup').onclick = e => {
+    const chip = e.target.closest('.chip'); if (!chip) return;
+    document.querySelectorAll('#bgModeGroup .chip').forEach(c => c.classList.remove('active'));
+    chip.classList.add('active'); state.bgMode = chip.dataset.mode; renderAll();
+  };
+  const tonePresets = { handdrawn: { sat: -8, con: -6 }, pastel: { sat: -14, con: -12 }, crisp: { sat: 12, con: 14 }, none: { sat: 0, con: 0 } };
+  document.getElementById('toneGroup').onclick = e => {
+    const chip = e.target.closest('.chip'); if (!chip) return;
+    document.querySelectorAll('#toneGroup .chip').forEach(c => c.classList.remove('active'));
+    chip.classList.add('active'); state.tone = chip.dataset.tone;
+    const p = tonePresets[state.tone];
+    state.saturation = p.sat; state.contrast = p.con;
+    els.saturation.value = p.sat; els.contrast.value = p.con;
+    els.satVal.textContent = p.sat; els.conVal.textContent = p.con;
+    renderAll();
+  };
+  document.getElementById('sizeGroup').onclick = e => {
+    const chip = e.target.closest('.chip'); if (!chip) return;
+    document.querySelectorAll('#sizeGroup .chip').forEach(c => c.classList.remove('active'));
+    chip.classList.add('active'); state.targetW = Number(chip.dataset.w); state.targetH = Number(chip.dataset.h); renderAll();
+  };
+  document.querySelector('.bg-switcher').onclick = e => {
+    const sw = e.target.closest('.swatch'); if (!sw) return;
+    document.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
+    sw.classList.add('active'); state.previewBg = sw.dataset.bg;
+    document.querySelectorAll('.preview-wrap').forEach(w => { w.className = `preview-wrap ${state.previewBg}`; });
+  };
+  els.keyColor.oninput = e => { const v = parseInt(e.target.value.slice(1), 16); state.keyColor = [(v >> 16) & 255, (v >> 8) & 255, v & 255]; renderAll(); };
+  els.tolerance.oninput = e => { state.tolerance = Number(e.target.value); els.tolVal.textContent = state.tolerance; renderAll(); };
+  els.defringe.oninput = e => { state.defringe = Number(e.target.value); els.defringeVal.textContent = state.defringe + 'px'; renderAll(); };
+  els.saturation.oninput = e => { state.saturation = Number(e.target.value); els.satVal.textContent = state.saturation; renderAll(); };
+  els.contrast.oninput = e => { state.contrast = Number(e.target.value); els.conVal.textContent = state.contrast; renderAll(); };
+  els.padding.oninput = e => { state.padding = Number(e.target.value); els.padVal.textContent = state.padding + '%'; renderAll(); };
+  els.autoTrim.onchange = e => { state.autoTrim = e.target.checked; renderAll(); };
+
+  applyLang();
+})();
+</script>
+</body>
+</html>

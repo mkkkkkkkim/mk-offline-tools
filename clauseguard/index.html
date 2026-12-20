@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="ClauseGuard — Spot toxic freelance & SaaS contract clauses in seconds and generate a polite redline email in one click. Offline Chrome extension + optional BYOK AI.">
+<title>ClauseGuard | Contract Risk Scanner &amp; Polite Redline Email Generator</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#152c21;--green:#214a37;--paper:#f4f5eb;--accent:#dcf493;--line:#a8b7a5;--warn:#8a341c}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,-apple-system,sans-serif}
+.wrap{width:min(1080px,calc(100% - 36px));margin:auto}
+.top-disclaimer{background:#e6ead9;border-bottom:1px solid var(--line);font-size:13px;padding:7px 0;text-align:center;font-weight:600;color:#2e4638}
+header{border-bottom:1px solid var(--line)}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 0}
+nav strong{font-size:20px;letter-spacing:-.04em}
+nav div,.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,.cta{font:inherit;font-weight:700;border:1px solid var(--green);border-radius:8px;padding:9px 15px;background:transparent;color:inherit;text-decoration:none;cursor:pointer;display:inline-block}
+button[aria-pressed=true],.cta{background:var(--green);color:#fff}
+.hero{display:grid;grid-template-columns:1.05fr minmax(0,.95fr);gap:34px;align-items:start;padding:56px 0 48px}
+h1,h2,h3,p{margin:0 0 10px}
+h1{font-size:clamp(34px,5.5vw,64px);line-height:1.08;letter-spacing:-.05em}
+h2{font-size:clamp(24px,3.6vw,36px);letter-spacing:-.035em;margin-bottom:14px}
+.badge{display:inline-block;background:var(--accent);color:var(--ink);border:1px solid #9ebb58;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700;margin-bottom:14px}
+.hero-copy p{max-width:48ch;margin:16px 0;color:#354d40;font-size:17px}
+.rules-pill-list{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 24px;padding:0;list-style:none}
+.rules-pill-list li{font-size:12.5px;background:#e9ece0;border:1px solid var(--line);border-radius:6px;padding:3px 9px;color:#253f31;font-weight:600}
+.demo{background:#183829;color:#fff;padding:22px;border-radius:18px;min-width:0;box-shadow:0 14px 32px rgba(21,44,33,.12)}
+.demo label{display:block;font-weight:700;margin-bottom:7px}
+textarea{display:block;width:100%;min-height:115px;resize:vertical;border-radius:8px;border:1px solid #4c6f5d;padding:10px;font:14px/1.5 system-ui,sans-serif;margin-bottom:10px;background:#fff;color:var(--ink)}
+.demo button{background:var(--accent);color:var(--ink);border-color:var(--accent)}
+.finding-card{background:#fff;color:var(--ink);border-radius:10px;padding:12px 14px;margin-top:12px;overflow-wrap:anywhere}
+.finding-card .sev{display:inline-block;font-size:12px;font-weight:800;text-transform:uppercase;color:var(--warn);background:#fcebe6;padding:2px 8px;border-radius:5px;margin-bottom:4px}
+.finding-card h4{margin:4px 0;font-size:15px}
+.finding-card p{margin:4px 0 0;font-size:13.5px;color:#2f4539}
+.teaser-box{position:relative;margin-top:12px;border-radius:12px;overflow:hidden;border:1px solid rgba(220,244,147,.4);background:rgba(255,255,255,.08);padding:14px}
+.blurred-list{filter:blur(5px);user-select:none;pointer-events:none;opacity:.82}
+.blurred-item{background:#fff;color:var(--ink);border-radius:9px;padding:10px 12px;margin-bottom:8px;font-size:13px}
+.blurred-item:last-child{margin-bottom:0}
+.teaser-overlay{position:relative;margin-top:10px;background:#10271c;border:1px solid var(--accent);border-radius:10px;padding:13px;text-align:center}
+.teaser-overlay p{font-size:13.5px;margin:0 0 9px;color:#eef6dc;font-weight:600}
+.teaser-overlay a{background:var(--accent);color:var(--ink);border-color:var(--accent);font-size:14px;padding:7px 14px}
+.plans-section{padding:20px 0 36px}
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.plan{border:1px solid var(--line);border-radius:16px;padding:26px;background:#fff;display:flex;flex-direction:column;justify-content:space-between}
+.pro{background:#eaf4cf;border:2px solid #5f8245}
+.price{font-size:32px;font-weight:800;letter-spacing:-.03em;margin:4px 0 12px}
+.price span{font-size:15px;font-weight:600;color:#42594a}
+.feature-list{padding-left:19px;margin:0 0 20px}
+.feature-list li{margin-bottom:8px}
+.key-value{background:#fff;border-left:4px solid var(--green);padding:9px 12px;border-radius:6px;font-weight:700;margin-bottom:14px;font-size:14.5px}
+[aria-disabled=true]{opacity:.72;cursor:default}
+#checkout-status{font-size:13px;color:#3d5548;margin:8px 0 0}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:#42594a;font-size:13.5px}
+@media(max-width:740px){.hero,.plans{grid-template-columns:1fr}.hero{gap:22px;padding:34px 0}.plan{padding:20px}}
+</style>
+</head>
+<body>
+<div class="top-disclaimer" data-en="Not legal advice; informational risk scanner only." data-ko="법률 자문이 아닌 참고용 위험 신호 스캐너입니다 (Not legal advice; informational risk scanner only).">Not legal advice; informational risk scanner only.</div>
+<header>
+  <nav class="wrap">
+    <strong>ClauseGuard</strong>
+    <div aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">English</button>
+      <button type="button" data-lang="ko" aria-pressed="false">한국어</button>
+    </div>
+  </nav>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <div class="hero-copy">
+      <span class="badge" data-en="100% Local Offline Rules + Optional BYOK AI" data-ko="100% 로컬 오프라인 룰 + 선택형 BYOK AI">100% Local Offline Rules + Optional BYOK AI</span>
+      <h1 data-en="Spot risky freelance &amp; SaaS clauses before you sign" data-ko="서명 전, 프리랜서·SaaS 독소조항 즉시 스캔">Spot risky freelance &amp; SaaS clauses before you sign</h1>
+      <p data-en="Catch toxic contract terms right inside Chrome and turn every flagged risk into a polite negotiation email with our one-click redline email generator." data-ko="Chrome에서 계약서 위험 조항을 즉시 탐지하고, 원클릭 정중 수정요청 이메일 생성기로 협상 메일 초안까지 바로 만드세요.">Catch toxic contract terms right inside Chrome and turn every flagged risk into a polite negotiation email with our one-click redline email generator.</p>
+      <ul class="rules-pill-list" aria-label="Supported contract risk rules">
+        <li>Auto-renewal</li>
+        <li>Unlimited liability</li>
+        <li>Work-for-hire / IP assignment</li>
+        <li>Non-compete</li>
+        <li>Unilateral termination</li>
+        <li>Net-60+ payment</li>
+        <li>Broad indemnity</li>
+        <li>Unilateral changes</li>
+        <li>Non-refundable fees</li>
+        <li>Mandatory arbitration</li>
+      </ul>
+      <div class="actions">
+        <a class="cta" href="#plans" data-en="Get Pro on Gumroad — $19" data-ko="Gumroad에서 Pro 구매 — $19">Get Pro on Gumroad — $19</a>
+        <a href="#demo" class="cta" style="background:transparent;color:var(--ink)" data-en="Try free preview" data-ko="무료 미리보기 체험">Try free preview</a>
+      </div>
+    </div>
+
+    <form class="demo" id="demo">
+      <label for="sample" data-en="Free browser preview (1st finding unlocked)" data-ko="무료 브라우저 체험 (첫 번째 탐지 결과 공개)">Free browser preview (1st finding unlocked)</label>
+      <textarea id="sample" maxlength="20000" required>This Agreement renews automatically for successive 12-month terms unless cancelled 60 days prior. Contractor assigns all intellectual property rights, including pre-existing tools, as work-made-for-hire. Client may terminate at any time without notice, and invoices are payable Net-90 with unlimited liability.</textarea>
+      <button type="submit" data-en="Scan contract snippet" data-ko="계약 문구 검사">Scan contract snippet</button>
+      <div id="findings" role="status"></div>
+    </form>
+  </section>
+
+  <section class="plans-section" aria-labelledby="plans">
+    <h2 id="plans" data-en="Simple one-time pricing" data-ko="구독 없는 평생권 단일 요금">Simple one-time pricing</h2>
+    <div class="plans">
+      <article class="plan">
+        <div>
+          <h3 data-en="Free Web Preview" data-ko="무료 웹 미리보기">Free Web Preview</h3>
+          <p class="price">$0 <span data-en="/ browser demo" data-ko="/ 브라우저 체험">/ browser demo</span></p>
+          <ul class="feature-list">
+            <li data-en="Instant offline check across 10 global freelance/SaaS rules + 12 KR rules" data-ko="영문 글로벌 프리랜서·SaaS 10룰 + 국문 12룰 즉시 오프라인 스캔">Instant offline check across 10 global freelance/SaaS rules + 12 KR rules</li>
+            <li data-en="Reveals 1 full finding with suggested revision wording + total risk count" data-ko="탐지 건수 요약 + 첫 1건의 상세 근거 및 수정 제안 문구 공개">Reveals 1 full finding with suggested revision wording + total risk count</li>
+            <li data-en="Zero signup, zero server uploads" data-ko="회원가입 불필요, 서버 전송 없음">Zero signup, zero server uploads</li>
+          </ul>
+        </div>
+        <a href="#demo" class="cta" style="background:transparent;color:var(--ink);text-align:center" data-en="Run free scan above" data-ko="위에서 무료 검사하기">Run free scan above</a>
+      </article>
+
+      <article class="plan pro">
+        <div>
+          <h3 data-en="ClauseGuard Pro Extension" data-ko="ClauseGuard Pro 확장팩">ClauseGuard Pro Extension</h3>
+          <p class="price">$19 <span data-en="one-time lifetime license" data-ko="평생 소장 라이선스">one-time lifetime license</span></p>
+          <div class="key-value" data-en="★ Core Pro Feature: One-click polite redline email generator" data-ko="★ Pro 핵심 가치: 원클릭 정중 수정요청 이메일 생성기 (One-click polite redline email generator)">★ Core Pro Feature: One-click polite redline email generator</div>
+          <ul class="feature-list">
+            <li data-en="Unlocks every flagged clause &amp; turns all redlines into a ready-to-send client email in one click" data-ko="모든 블러 조항 잠금 해제 + 탐지된 모든 수정안을 클릭 한 번에 정중한 협상 이메일로 자동 작성">Unlocks every flagged clause &amp; turns all redlines into a ready-to-send client email in one click</li>
+            <li data-en="Scan highlighted text on any web page, DocuSign preview, or webmail inside Chrome" data-ko="Chrome 웹페이지·웹메일에서 드래그한 계약 문구를 즉시 스캔">Scan highlighted text on any web page, DocuSign preview, or webmail inside Chrome</li>
+            <li data-en="Optional BYOK deep AI review with your own Gemini or OpenAI API key (30s timeout, stored locally; provider fees separate)" data-ko="본인의 Gemini 또는 OpenAI API 키를 로컬에 저장해 심층 AI 분석 지원 (제공사 API 요금 별도)">Optional BYOK deep AI review with your own Gemini or OpenAI API key (30s timeout, stored locally; provider fees separate)</li>
+          </ul>
+        </div>
+        <div>
+          <div class="actions">
+            <!-- Set data-checkout to the live https://*.gumroad.com/l/... URL when published -->
+            <a class="cta" id="gumroad-checkout" href="https://5760422196301.gumroad.com/l/ygnzdo" data-checkout="https://5760422196301.gumroad.com/l/ygnzdo" target="_blank" rel="noopener noreferrer" data-en="Buy on Gumroad — $19" data-ko="Gumroad 단일 체크아웃 — $19">Buy on Gumroad — $19</a>
+          </div>
+          <p id="checkout-status" hidden data-en="Gumroad checkout link coming soon" data-ko="Gumroad 결제 링크 연결 예정">Gumroad checkout link coming soon</p>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+<footer class="wrap">
+  <p data-en="Privacy first: Offline scans run 100% inside your browser and never upload contract text. In the Chrome extension, your BYOK API key stays in chrome.storage.local and is sent directly to Google Gemini or OpenAI only when you click Analyze with AI. No ClauseGuard relay server exists." data-ko="개인정보 보호: 오프라인 검사는 100% 브라우저 내부에서만 실행되며 계약서를 업로드하지 않습니다. 확장팩의 BYOK API 키는 브라우저 로컬 저장소에만 보관되며, AI 분석 실행 시에만 선택한 제공사(Gemini/OpenAI)로 직접 전송됩니다. 중계 서버를 사용하지 않습니다.">Privacy first: Offline scans run 100% inside your browser and never upload contract text. In the Chrome extension, your BYOK API key stays in chrome.storage.local and is sent directly to Google Gemini or OpenAI only when you click Analyze with AI. No ClauseGuard relay server exists.</p>
+  <p data-en="Disclaimer: Not legal advice; informational risk scanner only. Consult a qualified attorney before signing binding agreements." data-ko="면책 고지: 법률 자문이 아닌 참고용 정보 제공 스캐너입니다. 중요한 계약 체결 전에는 반드시 법률 전문가와 상의하세요.">Disclaimer: Not legal advice; informational risk scanner only. Consult a qualified attorney before signing binding agreements.</p>
+</footer>
+<script src="scanner.js"></script>
+<script>
+"use strict";
+const SAMPLE_EN = "This Agreement renews automatically for successive 12-month terms unless cancelled 60 days prior. Contractor assigns all intellectual property rights, including pre-existing tools, as work-made-for-hire. Client may terminate at any time without notice, and invoices are payable Net-90 with unlimited liability.";
+const SAMPLE_KO = "해지 통보가 없으면 계약은 자동 갱신됩니다. 중도 해지 시 위약금이 부과되며, 결과물에 대한 모든 지식재산권은 일체 회사에 양도됩니다. 회사는 사전 통지 없이 임의로 계약을 해지할 수 있습니다.";
+
+const KO_TO_EN_TITLES = [
+  "Automatic renewal", "Termination penalty", "Full IP assignment", "Broad liability waiver",
+  "Exclusive venue", "Unilateral changes", "Refund restriction", "Broad data sharing",
+  "Unilateral termination", "Deemed consent", "Broad indemnity", "Short notice period"
+];
+const KO_TO_EN_REVISIONS = [
+  "Could we add advance notice and a simple opt-out?",
+  "Could we clarify the calculation basis and set a reasonable cap?",
+  "Could creator ownership stay intact with a defined license scope and term?",
+  "Could liability limits be tied to each party's responsibility?",
+  "Could dispute venue follow applicable law?",
+  "Could we require advance notice of material changes and a termination right?",
+  "Could we specify clear refund criteria, exceptions, and steps?",
+  "Could we list specific recipients, purposes, items, and retention periods?",
+  "Could we define termination grounds, prior notice, and a cure period?",
+  "Could material changes require express written consent?",
+  "Could compensation be limited to attributable direct damages with a cap?",
+  "Could we clarify when the notice clock starts and extend the window?"
+];
+const EN_TO_KO_TITLES = [
+  "자동 갱신 (Auto-renewal)", "무제한 배상 책임 (Unlimited liability)", "저작권 포괄 양도 / Work-for-hire",
+  "경업 금지 (Non-compete)", "일방 해지권 (Unilateral termination)", "장기 정산 기한 (Net-60+)",
+  "포괄 면책·배상 (Broad indemnity)", "일방 조건 변경 (Unilateral changes)", "환불 불가 (Non-refundable)",
+  "강제 중재·집단소송 포기 (Arbitration)"
+];
+const EN_TO_KO_REVISIONS = [
+  "갱신 전 사전 통지 의무와 간편한 갱신 거절 절차를 추가해 주실 수 있을까요?",
+  "배상 책임 한도를 지급받은 계약 대금 범위 내로 상한 설정할 수 있을까요?",
+  "기존 보유 도구·노하우는 제외하고 대금이 지급된 최종 납품물에 한해 권리를 이전할 수 있을까요?",
+  "경업 금지 조항을 삭제하거나 직접적인 이해충돌 범위와 단기간으로 축소할 수 있을까요?",
+  "해지 사전 통지 의무를 상호 동등하게 두고 기성 작업분 정산을 명시할 수 있을까요?",
+  "청구서 수령 후 Net-30 이내 정산 조건으로 조정 가능할까요?",
+  "제3자 배상 책임을 각 당사자의 직접 귀책 사유로 인한 범위로 한정할 수 있을까요?",
+  "중요 조건 변경 시 사전 고지 및 불동의 시 페널티 없는 해지권을 추가할 수 있을까요?",
+  "미이행·계약 위반·미사용 선불 기간에 대한 환불 예외 기준을 명시할 수 있을까요?",
+  "상호 접근 가능한 분쟁 해결 절차를 협의하고 집단소송 포기 조항을 제외할 수 있을까요?"
+];
+
+const form = document.getElementById("demo");
+const findingsEl = document.getElementById("findings");
+const sampleEl = document.getElementById("sample");
+let scanned = null;
+
+function formatFinding(finding, english) {
+  const severity = english ? ({ 상: "High Risk", 중: "Medium Risk", 하: "Low Risk" }[finding.level] || "Risk") : ("위험도 " + finding.level);
+  if (finding.language === "en") {
+    const idx = finding.ruleIndex - 12;
+    return {
+      severity,
+      title: english ? finding.title : (EN_TO_KO_TITLES[idx] || finding.title),
+      quote: finding.quote,
+      revision: english ? finding.revision : (EN_TO_KO_REVISIONS[idx] || finding.revision)
+    };
+  }
+  return {
+    severity,
+    title: english ? (KO_TO_EN_TITLES[finding.ruleIndex] || finding.title) : finding.title,
+    quote: finding.quote,
+    revision: english ? (KO_TO_EN_REVISIONS[finding.ruleIndex] || finding.revision) : finding.revision
+  };
+}
+
+function display() {
+  findingsEl.replaceChildren();
+  if (!scanned) return;
+  const english = document.documentElement.lang === "en";
+  const summary = document.createElement("p");
+  summary.style.marginTop = "12px";
+  summary.style.fontWeight = "700";
+  if (!scanned.length) {
+    summary.textContent = english ? "0 offline risk patterns matched in this snippet." : "이 문구에서 탐지된 오프라인 위험 패턴이 없습니다.";
+    findingsEl.append(summary);
+    return;
+  }
+  summary.textContent = english
+    ? scanned.length + " risky clause" + (scanned.length > 1 ? "s" : "") + " detected (showing 1 free preview):"
+    : "위험 조항 후보 " + scanned.length + "건 감지됨 (무료 체험 1건 공개):";
+  findingsEl.append(summary);
+
+  const first = formatFinding(scanned[0], english);
+  const card = document.createElement("div");
+  card.className = "finding-card";
+  const sev = document.createElement("span");
+  sev.className = "sev";
+  sev.textContent = first.severity;
+  const title = document.createElement("h4");
+  title.textContent = "1. " + first.title;
+  const quote = document.createElement("p");
+  quote.textContent = (english ? "Excerpt: “" : "발췌: “") + first.quote + "”";
+  const rev = document.createElement("p");
+  rev.style.fontWeight = "600";
+  rev.textContent = (english ? "Polite redline: " : "정중한 수정 제안: ") + first.revision;
+  card.append(sev, title, quote, rev);
+  findingsEl.append(card);
+
+  if (scanned.length > 1) {
+    const restCount = scanned.length - 1;
+    const teaser = document.createElement("div");
+    teaser.className = "teaser-box";
+
+    const blurred = document.createElement("div");
+    blurred.className = "blurred-list";
+    blurred.setAttribute("aria-hidden", "true");
+    scanned.slice(1, 4).forEach((item, idx) => {
+      const formatted = formatFinding(item, english);
+      const row = document.createElement("div");
+      row.className = "blurred-item";
+      row.textContent = (idx + 2) + ". [" + formatted.severity + "] " + formatted.title + " — Polite redline suggestion locked in free preview.";
+      blurred.append(row);
+    });
+
+    const overlay = document.createElement("div");
+    overlay.className = "teaser-overlay";
+    const msg = document.createElement("p");
+    msg.textContent = english
+      ? "+" + restCount + " more flagged clause" + (restCount > 1 ? "s" : "") + " hidden — Unlock all findings & the One-click polite redline email generator in Pro ($19)"
+      : "나머지 위험 조항 +" + restCount + "건 블러 처리됨 — Pro($19)에서 전체 조항과 원클릭 정중 수정요청 이메일 생성기를 잠금 해제하세요";
+    const btn = document.createElement("a");
+    btn.className = "cta";
+    btn.href = "#plans";
+    btn.textContent = english ? "Unlock with Pro — $19 on Gumroad" : "Gumroad $19 평생권으로 전체 보기";
+    overlay.append(msg, btn);
+    teaser.append(blurred, overlay);
+    findingsEl.append(teaser);
+  }
+}
+
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+  scanned = localScan(sampleEl.value);
+  display();
+});
+
+sampleEl.addEventListener("input", () => {
+  scanned = null;
+  findingsEl.replaceChildren();
+});
+
+for (const button of document.querySelectorAll("[data-lang]")) {
+  button.addEventListener("click", () => {
+    const language = button.dataset.lang;
+    document.documentElement.lang = language;
+    for (const item of document.querySelectorAll("[data-en]")) {
+      item.textContent = item.dataset[language];
+    }
+    for (const item of document.querySelectorAll("[data-lang]")) {
+      item.setAttribute("aria-pressed", String(item === button));
+    }
+    if (language === "ko" && sampleEl.value === SAMPLE_EN) {
+      sampleEl.value = SAMPLE_KO;
+      scanned = localScan(sampleEl.value);
+    } else if (language === "en" && sampleEl.value === SAMPLE_KO) {
+      sampleEl.value = SAMPLE_EN;
+      scanned = localScan(sampleEl.value);
+    }
+    display();
+  });
+}
+
+const checkoutLink = document.getElementById("gumroad-checkout");
+const checkoutUrl = checkoutLink.dataset.checkout || "";
+if (checkoutUrl.startsWith("https://")) {
+  checkoutLink.href = checkoutUrl;
+  checkoutLink.removeAttribute("aria-disabled");
+  document.getElementById("checkout-status").hidden = true;
+} else {
+  checkoutLink.removeAttribute("href");
+  checkoutLink.setAttribute("aria-disabled", "true");
+  document.getElementById("checkout-status").hidden = false;
+}
+
+scanned = localScan(sampleEl.value);
+display();
+</script>
+</body>
+</html>

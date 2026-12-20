@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AEO 진단 리포트 (샘플) — 가상 브랜드 '모아치과'</title>
+<style>
+:root{--ink:#14213d;--mut:#5b6478;--line:#e3e7ef;--bg:#f5f7fb;--acc:#3b5bdb;--ok:#2f9e44;--mid:#f08c00;--bad:#e03131}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Pretendard","Malgun Gothic",sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+.wrap{max-width:900px;margin:0 auto;padding:24px 16px 64px}
+header.cover{background:linear-gradient(135deg,#1c2c63,#3b5bdb);color:#fff;border-radius:16px;padding:32px;margin-bottom:20px}
+header.cover h1{margin:0 0 6px;font-size:26px}
+header.cover p{margin:2px 0;opacity:.9;font-size:14px}
+.badge{display:inline-block;background:#ffffff26;border-radius:99px;padding:2px 12px;font-size:12px;margin-bottom:10px}
+section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:16px;break-inside:avoid}
+h2{margin:0 0 14px;font-size:19px}
+.score-row{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.gauge{width:170px;height:170px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--acc) calc(var(--v)*1%),#e8ecf5 0)}
+.gauge div{width:130px;height:130px;border-radius:50%;background:#fff;display:grid;place-items:center;text-align:center}
+.gauge b{font-size:38px;line-height:1}.gauge small{color:var(--mut)}
+.bars{flex:1;min-width:240px}
+.bar{margin:8px 0}.bar span{font-size:13px;display:flex;justify-content:space-between}
+.track{height:10px;background:#e8ecf5;border-radius:99px;overflow:hidden}
+.fill{height:100%;border-radius:99px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left}
+th{background:#f0f3fa;font-size:13px}
+td.c,th.c{text-align:center}
+.me{background:#eef2ff;font-weight:600}
+.tag{padding:1px 8px;border-radius:99px;font-size:12px;color:#fff}
+.t-ok{background:var(--ok)}.t-mid{background:var(--mid)}.t-bad{background:var(--bad)}
+.tabs button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 14px;cursor:pointer;margin-right:6px}
+.tabs button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.pane{display:none;margin-top:12px}.pane.on{display:block}
+.pane blockquote{margin:8px 0;padding:10px 14px;background:#f7f8fc;border-left:4px solid var(--acc);font-size:14px}
+.week{margin-bottom:14px}.week h3{margin:0 0 6px;font-size:15px}
+.week label{display:block;padding:5px 0;font-size:14px;cursor:pointer}
+.prog{height:12px;background:#e8ecf5;border-radius:99px;overflow:hidden;margin-bottom:6px}
+.prog i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+.note{font-size:12px;color:var(--mut)}
+button.print{position:fixed;right:16px;bottom:16px;background:var(--ink);color:#fff;border:0;border-radius:99px;padding:12px 20px;cursor:pointer}
+@media(max-width:600px){header.cover{padding:22px}.gauge{margin:0 auto}}
+@media print{body{background:#fff}.wrap{max-width:none;padding:0}button.print,.tabs{display:none}.pane{display:block!important}section{border-color:#ccc}header.cover{-webkit-print-color-adjust:exact;print-color-adjust:exact}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}@page{size:A4;margin:14mm}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="cover">
+  <span class="badge">샘플 리포트 · 가상 데이터</span>
+  <h1>AI 검색 노출(AEO) 진단 리포트</h1>
+  <p>대상: 모아치과 (가상 브랜드, 서울 마포구) · 진단일: 2026-12-19</p>
+  <p>진단 범위: ChatGPT · Gemini · Perplexity 각 질문 10개 × 3회 반복 (총 90회)</p>
+</header>
+
+<section>
+  <h2>1. AI 검색 가시성 종합 점수</h2>
+  <div class="score-row">
+    <div class="gauge" style="--v:38"><div><span><b>38</b><small> / 100</small><br><small>개선 필요</small></span></div></div>
+    <div class="bars" id="bars"></div>
+  </div>
+  <p class="note">점수는 AI 답변을 일정 시점에 표본 조사한 결과이며 AI 답변은 시점·질문 표현에 따라 달라집니다. 순위·유입을 보장하는 수치가 아닙니다.</p>
+</section>
+
+<section>
+  <h2>2. 경쟁사 비교표</h2>
+  <table>
+    <thead><tr><th>브랜드</th><th class="c">ChatGPT</th><th class="c">Gemini</th><th class="c">Perplexity</th><th class="c">종합</th></tr></thead>
+    <tbody>
+      <tr class="me"><td>모아치과 (우리)</td><td class="c">3/10</td><td class="c">5/10</td><td class="c">3/10</td><td class="c"><span class="tag t-bad">38</span></td></tr>
+      <tr><td>A치과 (경쟁)</td><td class="c">7/10</td><td class="c">6/10</td><td class="c">8/10</td><td class="c"><span class="tag t-ok">71</span></td></tr>
+      <tr><td>B치과 (경쟁)</td><td class="c">5/10</td><td class="c">4/10</td><td class="c">6/10</td><td class="c"><span class="tag t-mid">55</span></td></tr>
+      <tr><td>C치과 (경쟁)</td><td class="c">2/10</td><td class="c">3/10</td><td class="c">2/10</td><td class="c"><span class="tag t-bad">27</span></td></tr>
+    </tbody>
+  </table>
+  <p class="note">표기: 질문 10개 중 해당 브랜드가 답변에 언급된 질문 수(3회 반복 중 과반 기준).</p>
+</section>
+
+<section>
+  <h2>3. 실제 질문별 답변 요약</h2>
+  <div class="tabs" id="tabs"></div>
+  <div id="panes"></div>
+</section>
+
+<section>
+  <h2>4. 핵심 발견 · 원인</h2>
+  <table>
+    <thead><tr><th>항목</th><th>상태</th><th>조치</th></tr></thead>
+    <tbody>
+      <tr><td>구글 비즈니스 프로필 정보 일치</td><td><span class="tag t-bad">미흡</span></td><td>상호·주소·전화(NAP) 전 채널 통일</td></tr>
+      <tr><td>FAQ·질문형 콘텐츠</td><td><span class="tag t-bad">없음</span></td><td>환자 질문 15개 답변 페이지 작성</td></tr>
+      <tr><td>구조화 데이터(JSON-LD)</td><td><span class="tag t-mid">일부</span></td><td>Dentist·FAQPage 스키마 추가</td></tr>
+      <tr><td>외부 언급(블로그·언론·후기)</td><td><span class="tag t-mid">보통</span></td><td>지역 매체·커뮤니티 등재</td></tr>
+      <tr><td>AI 크롤러 허용(robots.txt)</td><td><span class="tag t-ok">양호</span></td><td>유지</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>5. 30일 실행 체크리스트</h2>
+  <div class="prog"><i id="pbar"></i></div>
+  <p class="note" id="ptxt">0 / 0 완료</p>
+  <div id="weeks"></div>
+  <p class="note">체크 상태는 이 브라우저에만 저장됩니다.</p>
+</section>
+
+<section>
+  <h2>6. 진단 방법 · 한계</h2>
+  <p class="note">본 리포트는 공개 AI 서비스에 동일 질문을 반복 입력한 표본 조사입니다. AI 모델 업데이트·개인화·지역 설정에 따라 결과가 달라질 수 있으며, 특정 AI에서의 노출이나 매출 증가를 보장하지 않습니다. 의료·법률 등 전문 분야의 광고 규정은 해당 법령과 업종 가이드를 별도로 확인하세요. 샘플의 브랜드·수치는 모두 가상입니다.</p>
+</section>
+</div>
+<button class="print" onclick="window.print()">PDF로 저장 / 인쇄</button>
+<script>
+const bars=[["브랜드 언급률",33,"bad"],["정보 정확도",60,"mid"],["출처 인용(링크)",20,"bad"],["추천 우선순위",30,"bad"],["구조화·신뢰 신호",48,"mid"]];
+const col={bad:"var(--bad)",mid:"var(--mid)",ok:"var(--ok)"};
+document.getElementById("bars").innerHTML=bars.map(b=>`<div class="bar"><span>${b[0]}<b>${b[1]}</b></span><div class="track"><div class="fill" style="width:${b[1]}%;background:${col[b[2]]}"></div></div></div>`).join("");
+const eng={ChatGPT:[["마포구 임플란트 잘하는 치과 추천","A치과, B치과 언급. 모아치과 미언급."],["합정역 근처 야간 진료 치과","모아치과 언급(운영시간 일부 오류)."]],
+Gemini:[["마포구 임플란트 잘하는 치과 추천","A치과·모아치과 언급."],["합정역 근처 야간 진료 치과","모아치과 언급, 지도 정보 인용."]],
+Perplexity:[["마포구 임플란트 잘하는 치과 추천","A·B치과 출처 링크 인용. 모아치과 미언급."],["합정역 근처 야간 진료 치과","A치과만 언급."]]};
+const tabs=document.getElementById("tabs"),panes=document.getElementById("panes");
+Object.keys(eng).forEach((k,i)=>{const b=document.createElement("button");b.textContent=k;if(!i)b.className="on";b.onclick=()=>{[...tabs.children].forEach(x=>x.classList.remove("on"));b.classList.add("on");[...panes.children].forEach((p,j)=>p.classList.toggle("on",j===i))};tabs.appendChild(b);
+const p=document.createElement("div");p.className="pane"+(i?"":" on");p.innerHTML=eng[k].map(q=>`<blockquote><b>Q.</b> ${q[0]}<br><b>A 요약.</b> ${q[1]}</blockquote>`).join("");panes.appendChild(p)});
+const plan={"1주차 · 기반 정비":["구글 비즈니스 프로필 정보 최신화","네이버 플레이스·카카오맵 NAP 통일","공식 홈페이지 소개·진료과목 문장 정리","robots.txt에서 AI 크롤러 차단 여부 확인"],
+"2주차 · 콘텐츠":["환자 질문 15개 선정","질문별 답변 페이지(300~600자) 작성","의료진·시설 소개 페이지 보강","가격·진료시간 표 형식으로 게시"],
+"3주차 · 구조화·신뢰":["Dentist·FAQPage JSON-LD 적용","리뷰 응답 정책 수립 및 답글 작성","지역 매체·커뮤니티 정보 등재 3곳","관련 협회·제휴 링크 정리"],
+"4주차 · 재측정":["동일 질문 10개로 AI 3종 재조사","점수 변화 기록 및 원인 분석","다음 달 우선순위 3개 결정","리포트 보관"]};
+const W=document.getElementById("weeks");let n=0;
+for(const [t,items] of Object.entries(plan)){const d=document.createElement("div");d.className="week";d.innerHTML=`<h3>${t}</h3>`+items.map(x=>{const id="c"+(n++);return `<label><input type="checkbox" data-id="${id}"> ${x}</label>`}).join("");W.appendChild(d)}
+const saved=JSON.parse(localStorage.getItem("aeo_sample")||"{}");
+function upd(){const c=[...document.querySelectorAll("#weeks input")];const d=c.filter(x=>x.checked).length;document.getElementById("pbar").style.width=d/c.length*100+"%";document.getElementById("ptxt").textContent=d+" / "+c.length+" 완료"}
+document.querySelectorAll("#weeks input").forEach(x=>{x.checked=!!saved[x.dataset.id];x.onchange=()=>{saved[x.dataset.id]=x.checked;localStorage.setItem("aeo_sample",JSON.stringify(saved));upd()}});upd();
+</script>
+</body>
+</html>

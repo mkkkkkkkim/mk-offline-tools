@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Freelancer Rate & Runway Calculator Pack — know your rate, know your runway</title>
+<meta name="description" content="A local calculator for minimum and recommended freelance rates, day/project price and months of runway, plus quote, proposal and scope-protection templates. $19 one-time.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;color:#16231d;line-height:1.65}
+.w{max-width:860px;margin:0 auto;padding:0 18px}
+.hero{background:linear-gradient(135deg,#143d2b,#1f7a52);color:#fff;padding:56px 0;text-align:center}
+.hero h1{font-size:clamp(26px,5vw,40px);margin:0 0 12px;line-height:1.25}.hero p{margin:0 0 22px;opacity:.93}
+.cta{display:inline-block;background:#ffd43b;color:#16231d;font-weight:800;padding:14px 28px;border-radius:10px;text-decoration:none}
+section{padding:38px 0}.alt{background:#f4f7f4}
+h2{font-size:24px;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.card{background:#fff;border:1px solid #dde4df;border-radius:12px;padding:16px}.card h3{margin:0 0 6px;font-size:17px}
+.price{font-size:36px;font-weight:800}
+.mini{background:#fff;border:2px solid #1f7a52;border-radius:14px;padding:16px}
+.mini label{display:block;font-size:13px;color:#5d6b64;margin:6px 0 2px}.mini input{width:100%;padding:8px;border:1px solid #c5cfc9;border-radius:7px;font:inherit}
+#out{margin-top:12px;font-size:20px;font-weight:700}
+.small{font-size:12.5px;color:#5d6b64}
+footer{padding:22px 0;background:#16231d;color:#c4cec8;font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="hero"><div class="w">
+<h1>Know your minimum rate. Know how many months you can survive without a client.</h1>
+<p>A local calculator for hourly, day and project rates and runway — plus quote, proposal and scope-creep templates.</p>
+<a class="cta" href="#buy">Get the pack — $19</a>
+</div></div>
+
+<section><div class="w"><h2>Try the quick version</h2>
+<div class="mini">
+<label for="a">Target monthly net income</label><input id="a" type="number" value="5000" min="0">
+<label for="b">Monthly fixed costs</label><input id="b" type="number" value="800" min="0">
+<label for="c">Tax rate %</label><input id="c" type="number" value="25" min="0" max="90">
+<label for="d">Billable % of a 40h week</label><input id="d" type="number" value="55" min="1" max="100">
+<div id="out"></div>
+<p class="small">Quick estimate with 30 days off a year. The full app adds survival rate, day/project price, runway, scenarios and a printable report.</p>
+</div></div></section>
+
+<section class="alt"><div class="w"><h2>What you get</h2>
+<div class="grid">
+<div class="card"><h3>Rate &amp; Runway app</h3>Minimum, target and recommended hourly rate, day rate, project price and months of runway. One HTML file, works offline.</div>
+<div class="card"><h3>Scenario comparison</h3>See what changes if utilization drops, taxes rise, costs grow or you take fewer days off.</div>
+<div class="card"><h3>Quote · Proposal · Scope Shield</h3>Three ready-to-edit templates with change-request, revision, kill-fee and late-payment language.</div>
+<div class="card"><h3>A4 PDF report</h3>Print the numbers to share with a partner, accountant or yourself next quarter.</div>
+</div></div></section>
+
+<section id="buy"><div class="w"><h2>One price, lifetime access</h2>
+<div class="card" style="max-width:380px"><div class="price">$19</div><p>One-time payment · instant download · free updates · 100% local, nothing uploaded.</p>
+<a class="cta" href="https://5760422196301.gumroad.com/l/xgfdm">Buy on Gumroad — $19</a></div>
+<p class="small">Gumroad handles checkout, taxes and receipts.</p></div></section>
+
+<footer><div class="w">Estimates are for planning only and are not tax, accounting, legal or financial advice. Templates are not legal advice; check the rules in your country. Seller details: [fill before launch].</div></footer>
+
+<script>
+function q(){const v=id=>parseFloat(document.getElementById(id).value);
+ const net=v("a"),fix=v("b"),tax=v("c"),u=v("d");
+ const o=document.getElementById("out");
+ if([net,fix,tax,u].some(Number.isNaN)||tax>=100||u<=0){o.textContent="";return}
+ const hours=(52-6)*40*u/100;const r=(net+fix)*12/(1-tax/100)/hours;
+ o.textContent="Target rate ≈ "+r.toFixed(0)+" per hour";}
+["a","b","c","d"].forEach(i=>document.getElementById(i).addEventListener("input",q));q();
+</script>
+</body>
+</html>
