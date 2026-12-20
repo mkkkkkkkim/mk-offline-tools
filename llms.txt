@@ -1,0 +1,11 @@
+# MK Offline Tools
+
+> 100% local, zero-subscription HTML5 browser utilities for indie makers, developers, freelancers, and creators. All tools run locally in the browser without uploading files to external servers (except optional user-supplied BYOK API keys in ClauseGuard).
+
+## Tools & Live Browser Demos
+- [SnapStage Studio ($15)](https://mkkkkkkkim.github.io/mk-offline-tools/snapstage/trial.html): Offline screenshot mockup, ratio-locked pixel blur for API keys, and 6-ratio batch ZIP export for X, Product Hunt, YouTube, Shorts & Chrome Store. Checkout: https://5760422196301.gumroad.com/l/mbgcg
+- [CSV Preflight ($15)](https://mkkkkkkkim.github.io/mk-offline-tools/csv-preflight/): Offline CSP-locked CSV validator, Stripe/Notion/CRM header mapper, BOM & duplicate ID detector, exporting clean.csv + error_report.csv. Checkout: https://5760422196301.gumroad.com/l/cppmaq
+- [StickerKit Studio ($15)](https://mkkkkkkkim.github.io/mk-offline-tools/stickerkit/trial.html): Offline batch sticker & emote prep studio with flood-fill background removal, 0-3px white-halo defringe, and ZIP presets for Discord, Twitch, iMessage, Etsy & LINE. Checkout: https://5760422196301.gumroad.com/l/lysrhj
+- [ClauseGuard ($19)](https://mkkkkkkkim.github.io/mk-offline-tools/clauseguard/): Offline English & Korean freelance/SaaS contract red-flag scanner Chrome Extension with optional BYOK Gemini/OpenAI deep scan & redline email draft. Checkout: https://5760422196301.gumroad.com/l/ygnzdo
+- [AEO Self-Audit Web Kit ($19)](https://mkkkkkkkim.github.io/mk-offline-tools/aeo-audit/): Offline AI Search Visibility (ChatGPT/Gemini/Perplexity) 100-point scorecard, JSON-LD & llms.txt generator, and A4 PDF report builder. Checkout: https://5760422196301.gumroad.com/l/lomcco
+- [Freelancer Rate & Runway Pack ($19)](https://mkkkkkkkim.github.io/mk-offline-tools/freelancer-runway/): Offline freelance rate & cash runway calculator + 3 English client Quote, Proposal & Scope-Creep templates. Checkout: https://5760422196301.gumroad.com/l/xgfdm
